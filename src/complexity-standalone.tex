@@ -1,0 +1,16 @@
+% From src: latexmk -pdf -halt-on-error complexity-standalone.tex
+\documentclass[11pt,oneside]{book}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lithomathematics. Chapter 4. Complexity, normal collars and spectral resolution}}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+\setcounter{chapter}{3}
+\input{chapters/04-complexity.tex}
+\end{document}

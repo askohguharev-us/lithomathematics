@@ -1,16 +1,4 @@
-% ==================================================================
-% main.tex — Monograph: Lithomathematics (Diamond Standard)
-% Repository layout expected:
-%   src/
-%     main.tex
-%     macros/{environments,operators,house-style}.tex
-%     frontmatter/00-*.tex
-%     sections/..
-%     conclusion/09-conclusion.tex
-%     appendices/A-..,B-..,..
-%     bib/references.bib
-% ==================================================================
-
+% Run latexmk -pdf -cd src/main.tex from the repository root.
 \documentclass[11pt]{book}
 
 % ---------- Page geometry & fonts ----------
@@ -23,7 +11,12 @@
 \usepackage{amsmath,amsthm,amssymb,amsfonts}
 \usepackage{mathtools}
 \usepackage{bm}
-\usepackage{bbm}
+% All diagrams use TikZ. The build requires no external EPS conversion.
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage{longtable,booktabs,tikz}
+\makeatletter
+\IfFileExists{chapters/04-complexity.tex}{}{\def\input@path{{src/}}}
+\makeatother
 \usepackage{mathrsfs}
 
 % ---------- Graphics / floats ----------
@@ -43,16 +36,23 @@
 \usepackage{url}
 
 % ---------- Color box for abstract ----------
-\usepackage[most]{tcolorbox}
+\usepackage{tcolorbox}
 
 % ---------- Numbering ----------
-\numberwithin{equation}{section}
-
-% ---------- Custom macros ----------
-\input{macros/environments.tex}
-\input{macros/operators.tex}
-\input{macros/house-style.tex}
-
+\input{macros.tex}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\mix}{\mathrm{mix}}
+\newcommand{\Sing}{\mathrm{Sing}}
+\newcommand{\Gra}{\mathrm{Gra}}
+\newcommand{\Dir}{\mathrm{D}}
+\DeclareMathOperator{\Corr}{Corr}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\theoremstyle{definition}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem{sharpness}[theorem]{Sharpness}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\reach}{reach}
+\setlength{\emergencystretch}{2em}
 % ---------- PDF metadata ----------
 \hypersetup{
   colorlinks=true,
@@ -66,12 +66,11 @@
 }
 
 % Optional extra operators used across the text
-\DeclareMathOperator{\Spec}{Spec}
 \DeclareMathOperator{\WF}{WF}
-\DeclareMathOperator{\Tr}{Tr}
 \DeclareMathOperator{\Op}{Op}
 \DeclareMathOperator{\Vol}{Vol}
 
+\hypersetup{pageanchor=false}
 \begin{document}
 
 % ==============================================================
@@ -110,59 +109,44 @@
   {\small Version: \today}
 \end{titlepage}
 
-\setcounter{page}{1}
-
-% ==============================================================
-% Table of contents
-% ==============================================================
+\frontmatter
+\pagestyle{plain}
+\raggedbottom
+\hypersetup{pageanchor=true}
+\makeatletter
+\renewcommand{\@pnumwidth}{2.3em}
+\renewcommand{\@tocrmarg}{3.3em}
+\makeatother
 \tableofcontents
-\clearpage
+\chapter*{Scope of the revised edition}
+\addcontentsline{toc}{chapter}{Scope of the revised edition}
+This build contains the five chapters present in the source tree.
+The references to later chapters and appendices describe planned material.
+Chapter~\ref{chap:complexity} supersedes earlier assertions about K6 and K7.
+Its geometric cost is Definition~\ref{def:complexity} in the conventions,
+not the quantity in Definition~\ref{def:summary-complexity}.
+In particular, even a bounded cost allows arbitrarily small collars.
 
-% ==============================================================
-% Frontmatter (zero-chapter diamond front)
-% ==============================================================
+Read the earlier heat coefficients with the correction in
+Section~\ref{sec:audit-ch4}. Each Dirichlet face contributes $-1/4$
+in the normalization of~\eqref{eq:ch4-heat}. An interior wall of area
+counted once contributes twice that amount.
+The trace norm, counting remainder and uniformity claims listed there
+remain outside the proved results of the revision. This qualification
+also applies to the summary and the checklists in Chapter~5.
+
 \input{frontmatter/00-executive-summary.tex}
 \input{frontmatter/00-readers-roadmap.tex}
 \input{frontmatter/00-notation-glossary.tex}
+\input{frontmatter/00-conventions.tex}
 
-% ==============================================================
-% Main sections (Diamond Standard)
-% ==============================================================
-\input{sections/01-diamond-preamble.tex}         % Diamond Preamble & contribution checklist
-\input{sections/02-framework.tex}                % Mathematical framework & definitions
-\input{sections/03-energies-and-evolution.tex}   % Ordering/disorder energies & evolution
-\input{sections/04-localized-trace.tex}          % Localized trace on fractured domains
-\input{sections/05-window-stability.tex}         % Windowed trace stability theorem
-\input{sections/06-homogenization.tex}           % Gamma-limits & scale invariance
-\input{sections/07-main-theorems.tex}            % Core results (precise statements & proofs)
-\input{sections/08-canonical-examples.tex}       % Canonical examples with explicit constants
-\input{sections/09-numerical-and-symbolic.tex}   % Reproducible numerical checks (arXiv-safe)
-\input{sections/10-discussion-and-outlook.tex}   % Discussion & outlook (balanced, application-safe)
-
-% ==============================================================
-% Conclusion (short, formal)
-% ==============================================================
-\input{conclusion/09-conclusion.tex}
-
-% ==============================================================
-% Appendices (technical)
-% ==============================================================
-\input{appendices/A-functional-analytic-background.tex}
-\input{appendices/B-microlocal-toolkit.tex}
-\input{appendices/C-heat-and-wave-parametrix.tex}
-\input{appendices/D-tauberian-and-pw.tex}
-\input{appendices/E-gamma-convergence-lemmas.tex}
-\input{appendices/F-constants-and-normalizations.tex}
-\input{appendices/G-proof-polish-and-audits.tex}
-\input{appendices/H-reproducibility-manifest.tex}
-
-% ==============================================================
-% Bibliography
-% ==============================================================
-\section*{References}
-\addcontentsline{toc}{section}{References}
-\bibliographystyle{alpha}
-\nocite{*}
-\bibliography{bib/references.bib}
-
+\mainmatter
+\input{chapters/01-introduction.tex}
+\input{chapters/02-preliminaries.tex}
+\input{chapters/03-universal-interior-surface-law.tex}
+\input{chapters/04-complexity.tex}
+\chapter{Trace Formulas}
+\input{chapters/05-trace-formulas.tex}
+\backmatter
+\input{references.tex}
 \end{document}
