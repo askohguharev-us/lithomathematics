@@ -47,7 +47,7 @@ for hypersurfaces with boundary, positivity is assumed to prevent edge self-foca
 \end{remark}
 
 \begin{remark}[Federer’s reach: references]\label{rem:reach-ref}
-In Euclidean ambient spaces the notion of reach was introduced by Federer \cite[Ann.\ of Math.\ (1959), §4.18]{Federer1959}.
+In Euclidean ambient spaces the notion of reach was introduced by Federer \cite[Trans.\ Amer.\ Math.\ Soc.\ (1959), §4.18]{Federer1959}.
 For Riemannian manifolds, local charts reduce the definitions to the Euclidean case on coordinate patches; positivity of reach implies existence and $C^{1,1}$ regularity of the nearest-point projection on a tubular neighborhood, hence injectivity of $\exp^\perp$ on a uniform radius.
 \end{remark}
 
@@ -69,7 +69,7 @@ while $t$ denotes the \emph{geometric time parameter} for the geodesic flow.
 All dimensional consistency checks below are carried out with this convention; in particular, the heat coefficients in Definition~\ref{def:heat-expansion} are written in the diffusion scale $\tau$, while the mixing hypothesis in Hypothesis~\ref{hyp:mixing} is stated in the geometric time $t$ for the reflecting flow.
 
 % ------------------------------------------------------------
-\subsection{(FA) Functional–analytic foundation}
+\section{(FA) Functional–analytic foundation}
 
 \begin{definition}[Trace spaces and litho–Laplacian]\label{def:litho-Laplacian}
 Let $\gamma_{\partial M}$ and $\gamma_\Gamma$ denote the trace operators on $\partial M$ and $\Gamma$, respectively (well-defined and continuous under (SA.1); see Remark~\ref{rem:trace-continuity}).
@@ -131,7 +131,7 @@ If $\Gamma=\varnothing$, then $H^1_0(M;\,\partial M\cup\Gamma)=H^1_0(M;\,\partia
 \end{remark}
 
 % ------------------------------------------------------------
-\subsection{(GEO) Dimensionless geometric complexity}
+\section{(GEO) Dimensionless geometric complexity}
 
 \begin{definition}[Dimensionless geometric complexity]\label{def:complexity}
 For a $C^2$ hypersurface $\Gamma\subset M$ with $\mathrm{reach}_M(\Gamma)>0$ we set
@@ -180,7 +180,7 @@ We prefer $R$ because it is monotone under taking disjoint unions and is compati
 \end{remark}
 
 % ------------------------------------------------------------
-\subsection{(UNI) Heat trace expansion and universality convention}
+\section{(UNI) Heat trace expansion and universality convention}
 
 \begin{definition}[Heat trace expansion: scope and leading coefficients]\label{def:heat-expansion}
 As $\tau\downarrow 0$ the heat trace admits the short–time expansion
@@ -189,11 +189,11 @@ As $\tau\downarrow 0$ the heat trace admits the short–time expansion
 \;\sim\; a_0\,\tau^{-d/2}\;+\;\big(a_{1/2}+a_\Gamma\big)\,\tau^{-(d-1)/2}\;+\;O\!\big(\tau^{-(d-2)/2}\big).
 \]
 In the smooth regime ($\partial M$ and $\Gamma$ of class $C^2$, with $\Gamma\cap\partial M=\varnothing$), the leading coefficients are
-\[
+\begin{multline*}
 a_0=(4\pi)^{-d/2}\,\vol_d(M),\quad
-a_{1/2}=-\tfrac14(4\pi)^{-(d-1)/2}\,\vol_{d-1}(\partial M),\quad
+a_{1/2}=-\tfrac14(4\pi)^{-(d-1)/2}\,\vol_{d-1}(\partial M),\quad\\
 a_\Gamma=-\tfrac14(4\pi)^{-(d-1)/2}\,\vol_{d-1}(\Gamma).
-\]
+\end{multline*}
 \end{definition}
 
 \begin{remark}[Corners and intersections]\label{rem:corners}
@@ -207,7 +207,7 @@ Whenever explicit smooth–regime formulas are invoked in proofs, we tacitly ass
 Under (SA.1)–(SA.4), the short–time heat trace asymptotics for $L_\Gamma$ follows from local parametrix constructions and known results on heat kernels for manifolds with (piecewise smooth) boundaries and internal interfaces; see, e.g., \cite{SafarovVassiliev1997,Gilkey1995} for smooth boundaries and \cite{Grisvard1985} for nonsmooth domains.
 The constant $-1/4$ for the surface density arises already in the flat half-space model with a Dirichlet hyperplane, see \cite[Sec.~1.5]{Gilkey1995}.
 In the corners regime, the full expansion may involve additional terms; our use of the leading surface density is confined to smooth points of $\Gamma$ away from $\partial M$.
-See also \cite{Grieser2002} and related works on heat kernels in domains with corners; we use only the leading interior surface term away from singular sets.
+See also \cite{NRS2019} and related works on heat kernels in domains with corners; we use only the leading interior surface term away from singular sets.
 \end{remark}
 
 \begin{remark}[Locality of the universal surface density]\label{rem:local-universal-density}
@@ -240,7 +240,7 @@ Refined remainder estimates rely on Tauberian arguments linking $\Tr(e^{-\tau L_
 \end{remark}
 
 % ------------------------------------------------------------
-\subsection{(DYN) Dynamical model for refined remainders}
+\section{(DYN) Dynamical model for refined remainders}
 
 \paragraph{Motivation for $H_{\mathrm{mix}}$.}
 We invoke $H_{\mathrm{mix}}$ to quantify decay of correlations for the reflecting flow; this hypothesis underlies refined control of spectral remainders beyond the local heat coefficients, via Tauberian arguments linking dynamical mixing to spectral error terms.
@@ -257,6 +257,7 @@ In the reflecting model, the billiard-type flow $\varphi^t$ is defined for $\mu$
 The $\mu$–null singular set comprises trajectories that (i) hit corner points or $\partial\Gamma$ in finite time, or (ii) belong to the grazing set (covectors tangent to $\partial M\cup\Gamma$ leading to nontransversal contacts of infinite order); it also includes covectors that hit lower–dimensional strata of $\partial M\cup\Gamma$.
 We define $\varphi^t$ on the complement of this $\mu$–null singular set; on this domain, $\varphi^t$ is $\mu$–measure preserving.
 Existence a.e.\ and measure preservation for billiard-type flows in piecewise smooth settings are classical; we rely only on these a.e.\ properties here (see, e.g., standard references in dispersing billiards and billiards with singularities such as Chernov–Markarian).
+\end{hypothesis}
 
 % ===================== PART 2/2 (append directly after PART 1/2) =====================
 
@@ -353,7 +354,7 @@ All Green–type formulas are applied componentwise on $U_j$ and summed; the int
 For boundary traces and elliptic problems in nonsmooth domains, see \cite[Chs.~1–2]{Grisvard1985}.
 For heat kernel coefficients on smooth manifolds with boundary, see \cite{Gilkey1995,SafarovVassiliev1997};
 the universal surface density $-\tfrac14\,(4\pi)^{-(d-1)/2}$ already appears in the flat half–space model \cite[Sec.~1.5]{Gilkey1995}.
-For corner/edge contributions in polyhedral settings, see, e.g., \cite{Grieser2002}.
+For corner/edge contributions in polyhedral settings, see, e.g., \cite{NRS2019}.
 Classical references for billiard–type flows with singularities include Chernov–Markarian; we use only a.e.\ existence and measure preservation of the reflecting flow together with the stated exponential correlation decay hypothesis.
 
 % =====================================================================
