@@ -126,13 +126,13 @@ The construction must preserve the invariants established in Chapter~3, in parti
 
 On smooth compact manifolds without boundary, the microlocal parametrix for the wave kernel was established by Hörmander~\cite{Hormander1971}. It describes the kernel near the diagonal in terms of oscillatory integrals with phase equal to the geodesic distance. This leads to the Weyl law and its refinements.
 
-For manifolds with smooth boundary, Melrose~\cite{Melrose1980} and Ivrii~\cite{Ivrii1980} developed parametrices incorporating boundary reflections, yielding boundary correction terms in the Weyl asymptotics. Safarov–Vassiliev~\cite{SafarovVassiliev1997} extended this to provide global trace formulae with remainder estimates.
+For manifolds with smooth boundary, Melrose~\cite{MelroseSjostrand1978} and Ivrii~\cite{Ivrii1980} developed parametrices incorporating boundary reflections, yielding boundary correction terms in the Weyl asymptotics. Safarov–Vassiliev~\cite{SafarovVassiliev1997} extended this to provide global trace formulae with remainder estimates.
 
 Our fractured setting introduces a novel complication: the fracture $\Gamma$ behaves as an ``internal boundary'' of measure zero but non-trivial codimension-one structure. Classical methods do not apply directly, since $\Gamma$ is not smooth and may include corners or intersections.
 
 \subsection*{Background on Non-Smooth Domains: Kondrat'ev, Maz’ya–Plamenevskii}
 
-The analytic foundations for PDEs on domains with corners and cracks were laid by Kondrat’ev~\cite{Kondratev1967} and Maz’ya–Plamenevskii~\cite{MazyaPlamenevskii1980}. They developed weighted Sobolev spaces $H^s_\gamma$ adapted to singular geometries, proving elliptic regularity with explicit asymptotics near edges and cracks. 
+The analytic foundations for PDEs on domains with corners and cracks were laid by Kondrat’ev~\cite{Kondratev1967} and Maz’ya–Plamenevskii~\cite{MazyaPlamenevskii}. They developed weighted Sobolev spaces $H^s_\gamma$ adapted to singular geometries, proving elliptic regularity with explicit asymptotics near edges and cracks.
 
 In particular, for the Laplacian on a domain $\Omega$ with a straight crack $\Gamma$, solutions admit expansions involving singular powers of the distance to $\Gamma$. These results are essential for our construction, since the microlocal parametrix must incorporate such singular behaviors.
 
@@ -210,7 +210,6 @@ For curved fractures $\Gamma$ with non-zero second fundamental form $II$, additi
 a_\Gamma(g) = (2\pi)^{-(d-1)} \int_{\mathbb{R}^{d-1}} g(|\eta|)\, d\eta + \sum_{j=1}^m b_j \int_{\mathbb{R}^{d-1}} \frac{\langle II(s_j)\eta,\eta\rangle}{(1+|\eta|^2)^{1/2}} g(|\eta|)\, d\eta + \mathcal{E}_\Gamma(g),
 \]
 where $s_j$ are marked points on $\Gamma$ and $b_j$ are universal coefficients depending only on dimension $d$. These curvature corrections were anticipated in the review comments and are now made explicit.
-\end{itemize}
 
 \subsection{Audit Block (Part 2)}
 
@@ -411,7 +410,7 @@ For $C^\infty$-smooth $\Gamma$ sharper remainders $O(T_0^{d-2})$ are attainable,
 
 We have extended the microlocal parametrix construction to fractured domains, isolating fracture contributions and quantifying their dependence on geometry. 
 The next section (\S\ref{sec:full-trace-expansion}) integrates these results into the full trace formula, combining volume, boundary, and fracture terms. 
-Backward link: Preliminaries (\S\ref{chap:02-preliminaries}) where functional analytic foundations were established. 
+Backward link: Preliminaries (\S\ref{ch:preliminaries}) where functional analytic foundations were established.
 Forward link: Section 5.4, where the full localized trace expansion is proved. 
 
 \section{Full Localized Trace Expansion on Fractured Domains}
@@ -475,7 +474,7 @@ Here:
 The decomposition follows directly from Prop.~\ref{prop:fractured-decomposition}. 
 The bulk and boundary coefficients coincide with classical results (Weyl, Ivrii). 
 The fracture term arises from integrating the oscillatory representation in Theorem~\ref{thm:fracture-oscillatory} via stationary phase in $(d-1)$ variables. 
-Corner corrections $b(p;g)$ follow from local model problems at conical intersections, treated with Kondratiev--Maz’ya techniques \cite{Kondratiev1989,MazyaPlamenevskii1980}. 
+Corner corrections $b(p;g)$ follow from local model problems at conical intersections, treated with Kondratiev--Maz’ya techniques \cite{Kondratev1967,MazyaPlamenevskii}.
 The remainder estimate is obtained by microlocal cutoff and repeated integration by parts. 
 \end{proof}
 
@@ -514,7 +513,7 @@ where $\mathrm{II}(x)$ is the second fundamental form and $N_{\mathrm{comp}}(\Ga
 All coefficients $a_\Gamma(g)$ and remainders $\mathcal{R}(g;T_0)$ admit bounds polynomial in $\kappa(\Gamma)$. 
 \end{proposition}
 
-\subsection{Connection with Litho-Ratio}
+\subsection{Connection with Litho-Ratio}\label{sec:litho-ratio}
 
 \begin{theorem}[Link to $K_L$]
 \label{thm:link-KL}
@@ -615,7 +614,7 @@ Uniformity follows from bounding $\|g\|_{C^{d+3}}$ uniformly across $\mathcal{G}
 Stationary phase expansions and microlocal cutoffs depend continuously on $g$, hence constants remain stable across the family. 
 \end{proof}
 
-\subsection{Geometric Dependence via $\kappa(\Gamma)$}
+\subsection{Geometric Dependence via \texorpdfstring{$\kappa(\Gamma)$}{kappa(Gamma)}}
 
 \begin{definition}[Geometric Complexity Parameter]
 \label{def:kappa}
@@ -720,16 +719,16 @@ where $K_{\mathrm{int}}$ is the microlocal kernel coupling contributions from $\
 \label{thm:interaction-decay}
 Let $\Gamma_1,\Gamma_2$ be two disjoint fractures with distance $d=\mathrm{dist}(\Gamma_1,\Gamma_2)$. 
 Assume (H1)--(H5). Then for $g\in C_c^\infty(\mathbb{R}^+)$,
-\[
+\begin{multline*}
 |I(\Gamma_1,\Gamma_2;g)| 
 \;\leq\; 
-C(d,\|V\|_\infty,\mathrm{Vol}(\Omega)) 
+C(d,\|V\|_\infty,\mathrm{Vol}(\Omega))\\
 \,(1+\kappa(\Gamma_1))(1+\kappa(\Gamma_2))
 \begin{cases}
 \exp(-\alpha d) & \text{if exponential mixing holds},\\[1ex]
 d^{-p} & \text{if only polynomial mixing holds},
 \end{cases}
-\]
+\end{multline*}
 for some $\alpha>0$, $p>0$. 
 \end{theorem}
 
@@ -1037,7 +1036,7 @@ where $K_L$ is the deterministic litho-ratio defined in Section~\ref{sec:litho-r
 We have extended trace formulas to stochastic ensembles of fractured domains. 
 LLN and CLT results ensure that deterministic trace structures persist under randomness, with Gaussian fluctuations in mixing regimes. 
 Backward link: Section~\ref{sec:nonlinear-extensions}. 
-Forward link: Section~\ref{sec:multiscale-analysis}, where multiscale homogenization of traces is developed. 
+Forward link: Section~\ref{sec:multiscale-traces}, where multiscale homogenization of traces is developed.
 
 \section{Multiscale Homogenization of Trace Formulas}
 \label{sec:multiscale-traces}
@@ -1123,7 +1122,7 @@ The homogenized coefficients $a_{\mathrm{bulk}}^{\mathrm{hom}}, a_{\mathrm{bdry}
 are obtained via cell problems on the representative fracture cell. 
 \end{remark}
 
-\subsection{Scale-Invariance of $K_L$}
+\subsection{Scale-Invariance of \texorpdfstring{$K_L$}{K-L}}
 
 \begin{theorem}[Invariance of Litho-Ratio under Homogenization]
 For homogenized systems, the litho-ratio satisfies
@@ -1213,7 +1212,7 @@ The functional is well-defined via convex duality (Fenchel–Legendre transform)
 Coercivity ensures boundedness, monotonicity ensures uniqueness of maximizers. 
 \end{proof}
 
-\subsection{Trace Formulas for $p$-Laplacian}
+\subsection{Trace Formulas for \texorpdfstring{$p$}{p}-Laplacian}
 
 \begin{theorem}[Nonlinear Localized Trace Formula]
 \label{thm:p-lap-trace}
@@ -1231,7 +1230,7 @@ where $a_{\mathrm{bulk}}^{(p)}, a_{\mathrm{bdry}}^{(p)}, a_{\mathrm{fract}}^{(p)
 As $p \to 2$, Theorem~\ref{thm:p-lap-trace} reduces to the linear localized trace formula. 
 \end{remark}
 
-\subsection{Invariance of $K_L$}
+\subsection{Invariance of \texorpdfstring{$K_L$}{K-L}}
 
 \begin{theorem}[Persistence of Litho-Ratio under Nonlinearity]
 \label{thm:kl-nonlinear}
@@ -1262,10 +1261,10 @@ Both numerator and denominator scale with the same nonlinear functional dependen
 This section confirms that trace formulas extend beyond linear operators.  
 Litho-ratio $K_L$ survives nonlinear perturbations, establishing robustness of lithomathematical invariants.  
 Backward link: Section~\ref{sec:multiscale-traces}, homogenization.  
-Forward link: Section~\ref{sec:stochastic-traces}, stochastic ensembles.  
+Forward link: Section~\ref{sec:stochastic-traces-ii}, stochastic ensembles.
 
 \section{Stochastic Trace Formulas}
-\label{sec:stochastic-traces}
+\label{sec:stochastic-traces-ii}
 
 \subsection*{Orientation}
 
@@ -1318,12 +1317,12 @@ For test function $g$, define
 T(\omega,g) = \mathrm{Tr}(g(A(\omega))). 
 \]
 Its expectation is
-\[
+\begin{multline*}
 \mathbb{E}[T(\omega,g)] = \int_\Omega \mathbb{E}[a_{\mathrm{bulk}}(g;\omega)]\,dx 
-+ \int_{\partial \Omega} \mathbb{E}[a_{\mathrm{bdry}}(g;\omega)]\,d\sigma 
++ \int_{\partial \Omega} \mathbb{E}[a_{\mathrm{bdry}}(g;\omega)]\,d\sigma\\
 + \mathbb{E}\!\left[\int_{\Gamma(\omega)} a_{\mathrm{fract}}(g;\omega)\,dH^{d-1}\right]
 + \mathbb{E}[\mathcal{R}(g;\omega)].
-\]
+\end{multline*}
 \end{definition}
 
 \begin{remark}
@@ -1393,10 +1392,10 @@ This is a fundamental barrier; randomness cannot restore spectral stability with
 This section confirms robustness of litho-ratio $K_L$ in random fractured domains.  
 Expectations yield deterministic expansions; LLN and CLT establish statistical stability.  
 Backward link: Section~\ref{sec:nonlinear-traces}, nonlinear extensions.  
-Forward link: Section~\ref{sec:multiscale-traces}, multiscale analysis.  
+Forward link: Section~\ref{sec:multiscale-traces-ii}, multiscale analysis.
 
 \section{Multiscale and Homogenization Analysis}
-\label{sec:multiscale-traces}
+\label{sec:multiscale-traces-ii}
 
 \subsection*{Orientation}
 
@@ -1460,7 +1459,7 @@ for some $\alpha>0$.
 The polynomial rate $\varepsilon^{\alpha}$ arises from boundary layer analysis; exponential term reflects tunneling suppression between fractures. 
 \end{remark}
 
-\subsection{Homogenized Functional and $\Gamma$-Convergence}
+\subsection{Homogenized Functional and \texorpdfstring{$\Gamma$}{Gamma}-Convergence}
 
 \begin{definition}[Energy Functional]
 For $u \in H^1_0(\Omega\setminus\Gamma_\varepsilon)$, define
@@ -1546,11 +1545,11 @@ This is a genuine barrier: homogenization requires subcritical fracture density.
 \subsection*{Conclusion and Links}
 
 This section demonstrates robustness of litho-ratio $K_L$ under multiscale limits and homogenization.  
-Backward link: Section~\ref{sec:stochastic-traces}, stochastic analysis.  
-Forward link: Section~\ref{sec:nonlinear-traces}, nonlinear extensions.  
+Backward link: Section~\ref{sec:stochastic-traces-ii}, stochastic analysis.
+Forward link: Section~\ref{sec:nonlinear-traces-ii}, nonlinear extensions.
 
 \section{Nonlinear Extensions of Trace Formulas}
-\label{sec:nonlinear-traces}
+\label{sec:nonlinear-traces-ii}
 
 \subsection*{Orientation}
 
@@ -1682,8 +1681,8 @@ Thus results are valid only for $1<p<2^*$.
 \subsection*{Conclusion and Links}
 
 This section extends trace formulas to nonlinear fractured systems, providing a variationally consistent notion of spectral trace.  
-Backward link: Section~\ref{sec:multiscale-traces}, multiscale homogenization.  
-Forward link: Section~\ref{sec:audit-global}, global audit of Chapter~05.  
+Backward link: Section~\ref{sec:multiscale-traces-ii}, multiscale homogenization.
+Forward link: Section~\ref{sec:trace-final-audit}, global audit of Chapter~05.
 
 \section{Stochastic Nonlinear Couplings in Trace Formulas}
 \label{sec:stochastic-nonlinear}
@@ -1816,7 +1815,7 @@ Similarly, if mixing is only polynomial ($\beta=0$), CLT may fail but LLN holds.
 
 We have shown that nonlinear stochastic fractured operators admit well-defined trace formulas with LLN and CLT scaling, ensuring robustness of $K_L$ under uncertainty and nonlinearity.  
 
-Backward link: Section~\ref{sec:nonlinear-traces}.  
+Backward link: Section~\ref{sec:nonlinear-traces-ii}.
 Forward link: Section~\ref{sec:multiscale-couplings}, multiscale nonlinear stochastic homogenization.  
 
 \section{Multiscale Nonlinear–Stochastic Homogenization}
@@ -2291,7 +2290,7 @@ uniformly in $\lambda$.
 
 We have extended the lithomathematical framework to include **nonlinear operators, interacting fractures, and correlated randomness simultaneously**.  
 Backward link: Section~\ref{sec:nonlinear-stochastic-interactions}.  
-Forward link: Section~\ref{sec:nonlinear-stochastic-ergodic}, where ergodic limits of nonlinear systems are developed.  
+Forward link: Section~\ref{sec:trace-ergodic-limits}, where ergodic limits of nonlinear systems are developed.
 
 %==============================================================================
 % Chapter 05, Part 19: Ergodic Limits and Universality
@@ -2417,6 +2416,7 @@ for some constant $C=C(d,\kappa(\Gamma),\|g\|_{C^{d+3}})$ we have
 
 \begin{table}[H]
 \centering
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{|c|c|c|c|}
 \hline
 \textbf{Setting} & \textbf{Limit Law} & \textbf{Fluctuations} & \textbf{Universality}\\
@@ -2427,7 +2427,7 @@ Correlated fracturing & LLN holds & CLT with var. inflation & Same universality 
 Nonlinear operators & Limit exists & Non-Gaussian possible & Still $K_L^*$ invariant \\
 Multiscale/homogenized & $\varepsilon\to 0$, $K_L^\varepsilon\to K_L^*$ & Tight & Universality class preserved \\
 \hline
-\end{tabular}
+\end{tabular}}
 \caption{Comparison of ergodic limits and fluctuation regimes across settings.}
 \end{table}
 
@@ -2460,7 +2460,7 @@ assumptions.
 
 \begin{itemize}
     \item \textbf{Backward:} Builds on stochastic and nonlinear extensions of
-    Section~\ref{sec:trace-stochastic}.
+    Section~\ref{sec:stochastic-traces-ii}.
     \item \textbf{Forward:} Prepares ground for Chapter 06, where ergodic
     stability of $K_L$ is analyzed in dynamical settings and linked to entropy
     and Lyapunov exponents.

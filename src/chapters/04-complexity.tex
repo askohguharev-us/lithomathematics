@@ -1,1272 +1,703 @@
-% ======================================================================
-% CHAPTER 4 — COMPLEXITY (PART 1/6, harmonized with Chapter 0)
-% Diamond-grade (20/10): orientation, axioms, canonical κ, first properties
-% File: src/chapters/04-complexity.tex
-% ======================================================================
-
-% Local macros (safe re-definitions; consistent with Chapter 0)
+% Revised Chapter 4. Standalone build: cd src && latexmk -pdf complexity-standalone.tex
 \providecommand{\vol}{\operatorname{vol}}
-\providecommand{\Dom}{\operatorname{Dom}}
-\providecommand{\Spec}{\operatorname{Spec}}
 \providecommand{\Tr}{\operatorname{Tr}}
-\providecommand{\dist}{\operatorname{dist}}
-\providecommand{\reach}{\operatorname{reach}}
-\providecommand{\inj}{\operatorname{inj}}
-\providecommand{\Ric}{\operatorname{Ric}}
 \providecommand{\II}{\mathrm{II}}
-\providecommand{\Id}{\mathrm{Id}}
-
-% --- Cross-chapter constants and conventions (match Chapter 0) ---
-% Dimensional convention: [Length]=L, [\Delta]=L^{-2}, [\tau]=L^2, [t]=L.
-% Global scale: R := \mathrm{diam}_g(M). All dimensionless expressions use R.
-
-\chapter{Complexity: Quantitative Geometry for Uniform Parametrices and Spectral Bounds}
+\providecommand{\reach}{\operatorname{reach}}
+\providecommand{\dist}{\operatorname{dist}}
+\chapter{Complexity, normal collars and spectral resolution}
 \label{chap:complexity}
 
-\section*{Orientation}
-This chapter introduces and develops a \emph{dimensionless geometric complexity} for internal Dirichlet walls
-\[
-\kappa(\Gamma)\quad\text{on}\quad (M,g),
-\]
-harmonized with the Standing Assumptions (SA.1)–(SA.4) of Chapter~0 and the dimensional convention fixed there.
-The invariant $\kappa(\Gamma)$ provides a uniform quantitative control for all local constructions used earlier
-(Fermi coordinates, Jacobian expansions, image parametrices, remainder bounds) and all global estimates derived later
-(localized traces, Tauberian remainders, stability, and dynamical refinements under $H_{\mix}$).
+A wall has a size, a normal neighbourhood and a range of scales
+on which its two faces can be resolved. These data answer different
+questions. We retain the dimensionless cost of Chapter~0, give precise
+replacements for (K6) and (K7), and compute the full interaction in
+a family where the distinction is measurable in the heat trace.
 
-\paragraph{Role and scope.}
-The role of $\kappa(\Gamma)$ is twofold:
-
-\begin{enumerate}
-  \item \textbf{Analytic uniformity.} Bounds for parametrix errors, Hilbert--Schmidt norms, and microlocal cutoffs are stated with constants \emph{polynomially} controlled by $\kappa(\Gamma)$ and curvature bounds of $(M,g)$ on a fixed collar of $\partial M\cup\Gamma$. The control is compatible with the \emph{scale invariance} $g\mapsto \lambda^2 g$ (cf.\ Chapter~0, Dimensional Convention).
-  \item \textbf{Structural compactness.} Classes with $\kappa(\Gamma)\le K$ and $\reach_M(\Gamma)\ge r_0$ are precompact (in appropriate topologies) and admit \emph{reach--uniform} Fermi tubular neighborhoods with radii bounded below by a function of $(K,r_0)$ independent of local coordinates; see Axioms (K6)–(K7).
-\end{enumerate}
-
-The complexity is deliberately \emph{minimal}: it measures only the features that are logically required by the arguments of Chapters~\ref{ch:preliminaries}–\ref{chap:universal-law}. Extra terms (e.g.\ higher curvature functionals or derivatives of the second fundamental form) are introduced only as \emph{variants} when needed for higher-microlocal transport; all universal statements rely solely on the canonical $\kappa(\Gamma)$.
-
-\paragraph{Global scale.}
-As in Chapter~0, set $R:=\mathrm{diam}_g(M)$ and form all dimensionless combinations using $R$; any other global length scaling linearly under $g\mapsto \lambda^2 g$ (e.g.\ $\vol_d(M)^{1/d}$) would yield an equivalent theory, cf.\ Remark~\ref{rem:R-choice}.
-
-\paragraph{Standing Assumptions (in force).}
-Throughout this chapter we keep (SA.1)–(SA.4) from Chapter~0:
-compact $(M,g)$ with piecewise $C^2$ boundary, $C^2$ internal wall $\Gamma$ with $\reach_M(\Gamma)>0$, and (if $\partial\Gamma\neq\varnothing$) transverse contact with $\partial M$.
-No additional regularity beyond $C^2$ is imposed; all estimates are expressed in terms of curvature bounds of $(M,g)$ on a fixed collar of $\partial M\cup\Gamma$ and the \emph{dimensionless} invariant $\kappa(\Gamma)$ defined below.
-
-\bigskip
-
-% ======================================================================
-\section{Axioms for a Litho–Complexity Functional}
-\label{sec:axioms}
-
-Let $\mathfrak{G}$ denote the class of admissible triples $(M,g;\Gamma)$ obeying (SA.1)–(SA.4).
-A \emph{litho–complexity functional} is a map
-\[
-\mathfrak{K}:\ \mathfrak{G}\longrightarrow [1,\infty)
-\]
-satisfying the following axioms; each axiom is stated in a form \emph{dimensionally compatible} with Chapter~0 and explicitly invariant under homotheties $g\mapsto \lambda^2 g$.
-
-\begin{description}
-\item[(K1) Normalization and positivity.] $\mathfrak{K}(M,g;\Gamma)\ge 1$ whenever $\Gamma\neq\varnothing$, and $\mathfrak{K}(M,g;\varnothing):=1$.
-\smallskip
-
-\item[(K2) Scale invariance.] For any $\lambda>0$ and the homothety $g\mapsto \lambda^2 g$,
-\[
-\mathfrak{K}(M,\lambda^2 g;\Gamma)=\mathfrak{K}(M,g;\Gamma).
-\]
-\smallskip
-
-\item[(K3) Additivity under disjoint unions.] For $M=M_1\sqcup M_2$ and $\Gamma=\Gamma_1\sqcup\Gamma_2$,
-\[
-\mathfrak{K}(M,g;\Gamma)=\mathfrak{K}(M_1,g|_{M_1};\Gamma_1)+\mathfrak{K}(M_2,g|_{M_2};\Gamma_2)-1.
-\]
-The subtraction of $1$ preserves the normalization in (K1).
-\smallskip
-
-\item[(K4) Monotonicity under refinement.] If $\Gamma=\Gamma_1\sqcup\Gamma_2$ (disjoint union), then
-\[
-\mathfrak{K}(M,g;\Gamma)\ \ge\ \mathfrak{K}(M,g;\Gamma_1),\qquad
-\mathfrak{K}(M,g;\Gamma)\ \ge\ \mathfrak{K}(M,g;\Gamma_2).
-\]
-\smallskip
-
-\item[(K5) Stability under $C^2$ perturbations at positive reach.] If $\Gamma_\epsilon$ is a $C^2$ normal graph over $\Gamma$ with $\|\Gamma_\epsilon-\Gamma\|_{C^2}\to 0$ and $\inf_\epsilon \reach_M(\Gamma_\epsilon)\ge r_0>0$, then
-\[
-\mathfrak{K}(M,g;\Gamma_\epsilon)\longrightarrow \mathfrak{K}(M,g;\Gamma).
-\]
-\smallskip
-
-\item[(K6) Quantitative control of tube radii.] There exists a nonincreasing function $\rho:(1,\infty)\to (0,\infty)$ such that
-\[
-\mathfrak{K}(M,g;\Gamma)\le K\quad\Longrightarrow\quad
-\exists\ \varepsilon\ge \rho(K)\ \ \text{with}\ \ \exp^\perp:\ \big\{(p,\nu)\in N\Gamma:\ |\nu|<\varepsilon\big\}\ \text{injective.}
-\]
-Moreover, $\rho$ is homogeneous of degree $1$ in the reach scale, i.e.\ $\rho$ can be chosen so that
-$\rho(K)\le c(d)\,r_0$ whenever $\reach_M(\Gamma)\ge r_0$.
-\smallskip
-
-\item[(K7) Analytic uniformity in Fermi charts.] For each $m\in\mathbb{N}$ there exists
-\[
-C_m=C_m\big(d,K,\|{\rm Rm}_g\|_{C^m(\mathcal{U})},R\big)
-\]
-depending only on $d$, $K$, curvature bounds of $g$ on a fixed collar $\mathcal{U}$ of $\partial M\cup\Gamma$, and $R$, such that in Fermi coordinates on $\mathcal{T}_{\rho(K)}(\Gamma)$ one has the metric and Jacobian expansions
-\[
-\|g_{ij}(y,s)-g^\Gamma_{ij}(y)-2s\,\II_{ij}(y)\|_{C^m}\ \le\ C_m\, s^2,\qquad
-J(y,s)=1-sH_\Gamma(y)+O_{C^m}(s^2),
-\]
-with all $O(\cdot)$ constants bounded by $C_m$.
-\end{description}
-
-\begin{remark}[Harmonization with Chapter~0]
-Axioms (K6)–(K7) refine the consequences of (SA.4) (positive reach) by turning \emph{existence} of a tubular neighborhood into \emph{uniform} control of the Fermi expansion and Jacobian with constants depending on a \emph{single} dimensionless scalar $\mathfrak{K}$.
-This is exactly the quantitative input required in the parametrix and remainder analysis of Chapters~2–3.
-\end{remark}
-
-\paragraph{Design principle.}
-The functional should be \emph{as small as possible} while ensuring (K1)–(K7). The canonical choice below meets this prescription, is scale–invariant, additive, and stable under $C^2$ perturbations at positive reach.
-
-\bigskip
-
-% ======================================================================
-\section{The Canonical Complexity \texorpdfstring{$\kappa(\Gamma)$}{kappa(Gamma)}}
+\section{The cost and the two failed implications}\label{sec:axioms}
 \label{sec:canonical-kappa}
 
-\begin{definition}[Canonical litho–complexity]
-\label{def:canonical-kappa}
-Let $R:=\mathrm{diam}_g(M)$ as in Chapter~0. For a $C^2$ $\Gamma\subset M$ with $\reach_M(\Gamma)>0$ set
+Let $M$ be compact, connected and smooth in the region under consideration,
+$d=\dim M\ge2$, $n=d-1$, $R=\operatorname{diam}_g M$.
+Write $|\Gamma|$ for the area of the compact embedded $C^2$ hypersurface
+counted once. In a local choice of unit normal $\nu$, set
+$S=-\nabla\nu$ on tangent vectors, $\II(X,Y)=g(SX,Y)$ and
+$H=\operatorname{tr}S$. Changing the choice replaces $(s,S,H)$ by
+$(-s,-S,-H)$, where $s$ is signed normal distance.
+
+\begin{definition}[Geometric cost]\label{def:canonical-kappa}
+For nonempty walls set
 \[
-\boxed{\quad
-\kappa(\Gamma)\ :=\ N_{\mathrm{conn}}(\Gamma)\ +\ \frac{\vol_{d-1}(\Gamma)}{R^{d-1}}\ +\ R^{3-d}\!\int_\Gamma |\vec H_\Gamma|^2\,d\vol_{d-1}.
-\quad}
+ \kappa=N_{\rm conn}(\Gamma)+|\Gamma|/R^n+
+           R^{2-n}\int_\Gamma H^2\,dA.
 \]
-Here $N_{\mathrm{conn}}(\Gamma)$ is the number of connected components, and $\vec H_\Gamma$ is the mean curvature vector (orientation–independent). If $\Gamma=\varnothing$, set $\kappa(\varnothing):=1$.
+Keep the convention $\kappa(\varnothing)=1$. A wall-free problem needs
+no wall collar.
 \end{definition}
 
-\begin{lemma}[Axioms for $\kappa$]
-\label{lem:kappa-axioms}
-The functional $\kappa(\Gamma)$ satisfies \emph{all} axioms \textup{(K1)}–\textup{(K7)}.
+\begin{lemma}[Scope of K1--K5]\label{lem:kappa-axioms}
+Positivity, homothety invariance, monotonicity under adding disjoint
+components and continuity for $C^2$ convergence of embeddings of a fixed
+compact wall hold. On two nonempty disjoint walls of one ambient space
+the cost is exactly additive.
 \end{lemma}
-
-\begin{proof}[Audit of the axioms (outline; full proofs in \S\ref{sec:kappa-axioms-proofs})]
-(K1)–(K4) follow immediately from the definition (nonnegativity, additivity of measure/integral, count of components).  
-(K2) holds since under $g\mapsto \lambda^2 g$ we have $R\mapsto \lambda R$, $\vol_{d-1}\mapsto \lambda^{d-1}\vol_{d-1}$, and $|\vec H|\mapsto \lambda^{-1}|\vec H|$, hence each summand is invariant.  
-(K5) follows by dominated convergence in view of $C^2$ convergence and a uniform reach lower bound (ensuring nondegenerate charts).  
-(K6) is deduced from (SA.4) combined with packing/curvature control encoded by $\int_\Gamma |H|^2$; see Lemma~\ref{lem:tube-radius-control}.  
-(K7) is the standard Fermi expansion with constants controlled by curvature bounds of $(M,g)$ on a fixed collar and the $L^2$ bound of $H$, both dominated by $\kappa$; details in \S\ref{sec:kappa-axioms-proofs}.
-\end{proof}
-
-\begin{remark}[Minimality and orientation independence]
-The first nontrivial curvature scalar that is scale–compatible and orientation–independent is $\int_\Gamma |\vec H|^2$. Replacing $|\vec H|^2$ by $|A_\Gamma|^2$ (second fundamental form) only alters $\kappa$ by a topological/boundary term in $d=3$ (Gauss–Bonnet) while leaving scale properties unchanged; cf.\ Remark~\ref{rem:gb-boundary}. We keep $|\vec H|^2$ to stay minimal.
-\end{remark}
-
-\paragraph{Dimensional and scaling audit (match Chapter~0).}
-\[
-\left[\frac{\vol_{d-1}}{R^{d-1}}\right]=L^0,\qquad
-\left[R^{3-d}\!\int_\Gamma |\vec H|^2\,d\vol_{d-1}\right]=L^{3-d}\cdot L^{-2}\cdot L^{d-1}=L^0,
-\]
-hence $\kappa$ is dimensionless and (K2) holds automatically in the Chapter~0 convention.
-
-\begin{definition}[Complexity classes]
-\label{def:complexity-class}
-For $K\ge 1$ and $r_0>0$ define the class (compatible with (SA.4))
-\[
-\mathcal{C}(K,r_0)\ :=\ \Big\{(M,g;\Gamma)\in\mathfrak{G}\ :\ \kappa(\Gamma)\le K,\ \reach_M(\Gamma)\ge r_0\Big\}.
-\]
-\end{definition}
-
-\begin{proposition}[Uniform tube and Fermi atlas on $\mathcal{C}(K,r_0)$]
-\label{prop:uniform-atlas}
-There exists $\varepsilon=\varepsilon(d,K,r_0,\|{\rm Rm}_g\|_{C^0(\mathcal{U})},R)>0$ and a finite Fermi atlas $\{(U_\ell,\kappa_\ell)\}_{\ell=1}^N$ covering $\mathcal{T}_\varepsilon(\Gamma)$ such that:
-\begin{enumerate}
-\item $\varepsilon\le c(d)\, r_0$ and $\exp^\perp$ is injective on $\{|\nu|<\varepsilon\}$;
-\item metric and Jacobian expansions satisfy the bounds in \textup{(K7)} with constants depending only on $(d,K,r_0,\|{\rm Rm}_g\|_{C^m(\mathcal{U})},R)$;
-\item $N\le C(d)\,\kappa(\Gamma)$ (covering number estimate consistent with scale).
-\end{enumerate}
-\end{proposition}
-
-\begin{remark}[Why $N\lesssim\kappa(\Gamma)$]
-A Fermi patch at normal radius $\varepsilon$ covers $\simeq \varepsilon\,R^{d-2}$ of $(d\!-\!1)$–area; since $\vol_{d-1}(\Gamma)\lesssim \kappa(\Gamma)R^{d-1}$ and $\varepsilon\gtrsim r_0$, a packing bound yields $N\lesssim \kappa(\Gamma)\,(R/\varepsilon)$, absorbed in constants because $R/\varepsilon$ is fixed once $K,r_0$ are fixed.
-\end{remark}
-
-\bigskip
-
-% ======================================================================
-\section{Variants and Refinements of \texorpdfstring{$\kappa$}{kappa}}
-\label{sec:variants}
-
-The canonical $\kappa$ suffices for all core results and is the only invariant used in universal statements. Two refinements are occasionally convenient for \emph{quantitative} microlocal transport or curvature-sensitive remainders; both remain dimensionless and scale–invariant.
-
-\subsection{Anisotropic curvature enrichment}
-Define
-\[
-\kappa_A(\Gamma)\ :=\ \kappa(\Gamma)\ +\ R^{3-d}\!\int_\Gamma \big(|A_\Gamma|^2-|\vec H_\Gamma|^2\big)\,d\vol_{d-1}.
-\]
-In $d=3$ the extra integral equals $\int_\Gamma 2K_\Gamma\,d\vol_{2}$ up to boundary terms (Gauss–Bonnet), hence is topological for closed $\Gamma$; using $\kappa_A$ does not change any constants in the smooth regime but can simplify transport estimates when $|A_\Gamma|$ enters explicitly.
-
-\subsection{Tangential roughness budget (higher jets)}
-For integer $m\ge 0$, set
-\[
-\kappa^{(m)}(\Gamma)\ :=\ \kappa(\Gamma)\ +\sum_{j=1}^m R^{j-d+1}\,\|\nabla^j \II_\Gamma\|_{L^2(\Gamma)}^2.
-\]
-On classes with $C^{2+m}$ control, $\kappa^{(m)}$ bounds higher-order transport amplitudes in parametrices (Chapter~2); we will only need $m=0$ in the universal law (Chapter~3).
-
-\begin{remark}[Policy and cross-reference]
-All statements labeled “universal’’ (cf.\ Chapter~0, Convention~\ref{conv:universality}) are expressed purely in terms of $\kappa(\Gamma)$. Variants $\kappa_A$, $\kappa^{(m)}$ appear only where explicitly cited for quantitative microlocal bounds; in particular, none of the leading coefficients in Chapter~3 depends on these variants.
-\end{remark}
-
-\bigskip
-
-% ======================================================================
-\section{First Properties: Monotonicity, Additivity, Stability}
-\label{sec:properties}
-
-\begin{proposition}[Monotonicity and subadditivity under disjoint union]
-\label{prop:mono}
-If $\Gamma=\Gamma_1\sqcup\Gamma_2$ (disjoint), then
-\[
-\kappa(\Gamma)\ \ge\ \max\{\kappa(\Gamma_1),\kappa(\Gamma_2)\},\qquad
-\kappa(\Gamma)\ \le\ \kappa(\Gamma_1)+\kappa(\Gamma_2)-1.
-\]
-\end{proposition}
-
-\begin{proposition}[Stability under $C^2$ perturbations at positive reach]
-\label{prop:stability}
-Let $\Gamma_\epsilon$ be a family of $C^2$ normal graphs over $\Gamma$ with $\|\Gamma_\epsilon-\Gamma\|_{C^2}\to 0$ and $\reach_M(\Gamma_\epsilon)\ge r_0>0$. Then $\kappa(\Gamma_\epsilon)\to \kappa(\Gamma)$.
-\end{proposition}
-
-\begin{proposition}[Lower semicontinuity under weak limits]
-\label{prop:lsc}
-If $\Gamma_n\to \Gamma$ in $C^1$ on compact charts and $\sup_n \kappa(\Gamma_n)\le K$, then
-\[
-\liminf_{n\to\infty}\ \kappa(\Gamma_n)\ \ge\ \kappa(\Gamma).
-\]
-\end{proposition}
-
-\begin{remark}[Interpretation and harmony with SA]
-Proposition~\ref{prop:lsc} expresses that the complexity cannot \emph{spontaneously decrease} under mild limits; curvature concentration or component proliferation can only raise $\kappa$. The uniform reach barrier in (SA.4) is the exact threshold preventing collapses of tubular charts that would otherwise violate (K6)–(K7).
-\end{remark}
-
-\bigskip
-
-% ======================================================================
-\section{Dimension and Scaling: A Complete Audit (synchronized with Chapter 0)}
-\label{sec:dim-audit}
-
-\begin{center}
-\renewcommand{\arraystretch}{1.12}
-\begin{tabular}{|l|c|c|}
-\hline
-Quantity & Symbol & Dimension (Chapter~0 convention) \\
-\hline
-Global scale & $R$ & $L$ \\
-Surface measure & $\vol_{d-1}(\Gamma)$ & $L^{d-1}$ \\
-Mean curvature & $|\vec H_\Gamma|$ & $L^{-1}$ \\
-Complexity & $\kappa(\Gamma)$ & $L^0$ \\
-\hline
-\end{tabular}
-\end{center}
-
-Under homothety $g\mapsto \lambda^2 g$,
-\[
-R\mapsto \lambda R,\quad
-\vol_{d-1}\mapsto \lambda^{d-1}\vol_{d-1},\quad
-|\vec H|\mapsto \lambda^{-1}|\vec H|,
-\]
-so each term in $\kappa$ is invariant and (K2) holds. The only discrete contribution, $N_{\mathrm{conn}}(\Gamma)$, is manifestly scale–invariant as well.
-
-\bigskip
-
-% ======================================================================
-\section{Complexity and Reach: Quantitative Links (refining SA.4)}
-\label{sec:reach-links}
-
-Positive reach (SA.4) ensures the \emph{existence} of a tubular neighborhood; the complexity $\kappa(\Gamma)$ quantifies \emph{uniformity} and analytic control of such tubes across a class.
-
-\begin{lemma}[Tube radius from complexity (quantitative SA.4)]
-\label{lem:tube-radius-control}
-Fix $K\ge 1$ and $r_0>0$. Then there exists
-\[
-\varepsilon=\varepsilon\big(d,K,r_0,\|{\rm Rm}_g\|_{C^0(\mathcal{U})},R\big)\in(0,r_0]
-\]
-such that for every $(M,g;\Gamma)\in\mathcal{C}(K,r_0)$ the normal exponential map is injective on $\{|\nu|<\varepsilon\}$ and the Fermi Jacobian obeys
-\[
-J(y,s)=1-sH_\Gamma(y)+O\big( s^2\big)\quad\text{uniformly for } |s|\le \varepsilon,
-\]
-with the $O(\cdot)$ constant depending only on $\big(d,K,r_0,\|{\rm Rm}_g\|_{C^0(\mathcal{U})},R\big)$.
-\end{lemma}
-
-\begin{lemma}[Uniform Poincaré in tubes with constants from $\kappa$]
-\label{lem:poincare-kappa}
-Let $\varepsilon$ be as in Lemma~\ref{lem:tube-radius-control} and consider $u\in H^1(\mathcal{T}_\varepsilon(\Gamma))$ with $\gamma_\Gamma u=0$ (Dirichlet trace at $s=0$). Then
-\[
-\int_{\mathcal{T}_\varepsilon(\Gamma)} |u|^2\,d\vol
-\ \le\ C\,\varepsilon^2\int_{\mathcal{T}_\varepsilon(\Gamma)} |\nabla u|^2\,d\vol,
-\]
-with $C=C\big(d,K,r_0,\|{\rm Rm}_g\|_{C^0(\mathcal{U})},R\big)$.
-\end{lemma}
-
-\begin{remark}[Where these feed in]
-Lemmas~\ref{lem:tube-radius-control}–\ref{lem:poincare-kappa} are the precise quantitative inputs used in Chapter~\ref{ch:preliminaries} to make the parametrix and its error bounds fully uniform across $\mathcal{C}(K,r_0)$. In Chapter~\ref{chap:universal-law} they imply that the $O\!\big(\tau^{-(d-2)/2}\big)$ remainder has a constant depending polynomially on $\kappa(\Gamma)$ and curvature bounds on a fixed collar, and \emph{not} on finer features of $\Gamma$.
-\end{remark}
-
-\bigskip
-
-% ======================================================================
-\section{Mini–Audit (Part 1/6)}
-\label{sec:mini-audit-part1}
-
-\begin{itemize}
-\item \textbf{Axioms fixed and scaled.} (K1)–(K7) isolate exactly what later arguments use; each is invariant under $g\mapsto \lambda^2 g$ and synchronized with Chapter~0 dimensional units.
-\item \textbf{Canonical choice.} $\kappa(\Gamma)$ is scale–invariant, integer–anchored, curvature–minimal, and orientation–independent at leading order.
-\item \textbf{Uniformity secured.} Tube radii, Fermi expansions, and packing numbers are controlled quantitatively by $\kappa$ with constants depending only on curvature bounds of $(M,g)$ on a fixed collar and on $R$.
-\item \textbf{Stability and l.s.c.} $C^2$ perturbations preserve $\kappa$; lower semicontinuity holds under weak limits at positive reach, aligning with (SA.4).
-\item \textbf{Bridging.} Variants $\kappa_A$, $\kappa^{(m)}$ are available for refined transport but are \emph{not} needed for universal coefficients.
-\end{itemize}
-
-\bigskip
-
-% ======================================================================
-% Forward pointer for detailed proofs (Part 2/6)
-% ======================================================================
-
-\section*{Forward Pointer}
-Detailed proofs of Lemma~\ref{lem:kappa-axioms}, Proposition~\ref{prop:uniform-atlas}, and Lemmas~\ref{lem:tube-radius-control}–\ref{lem:poincare-kappa} are given in \S\ref{sec:kappa-axioms-proofs} (Part 2/6), where we derive all constants from $\big(d,\kappa(\Gamma),r_0,\|{\rm Rm}_g\|_{C^m(\mathcal{U})},R\big)$, consistently with the conventions and hypotheses of Chapter~0.
-
-% ======================================================================
-% End PART 1/6 of Chapter 4 (harmonized with Chapter 0)
-% ======================================================================
-% ======================================================================
-% CHAPTER 4 — COMPLEXITY (PART 2/6, harmonized with Chapter 0)
-% Canonical κ: proofs of axioms, quantitative tube radius, uniform Poincaré
-% ======================================================================
-
-\section{Proofs of the Axioms and Quantitative Estimates}
-\label{sec:kappa-axioms-proofs}
-
-Throughout this section we work under the Standing Assumptions (SA.1)–(SA.4) of Chapter~0,
-use the global scale $R=\mathrm{diam}_g(M)$, and keep the dimensional convention
-$[\Delta]=L^{-2}$, $[\tau]=L^2$. All constants are expressed as functions of
-\[
-\Big(d,\ K,\ r_0,\ \|{\rm Rm}_g\|_{C^m(\mathcal{U})},\ R\Big),
-\]
-where $\mathcal{U}$ is a fixed collar of $\partial M\cup\Gamma$ (as in Chapter~0).
-Whenever the dependence on $m$ matters, we write $C_m(\cdots)$.
-
-% ----------------------------------------------------------------------
-\subsection{Proof of Lemma~\ref{lem:kappa-axioms} (Axioms for $\kappa$)}
-\label{subsec:axioms-proof}
-
-\paragraph{(K1) Normalization and positivity.}
-By Definition~\ref{def:canonical-kappa},
-\[
-\kappa(\varnothing)=1.
-\]
-If $\Gamma\neq\varnothing$, then each summand in $\kappa(\Gamma)$ is nonnegative:
-$N_{\mathrm{conn}}(\Gamma)\ge 1$, $\vol_{d-1}(\Gamma)\ge 0$, and $\int_\Gamma |\vec H|^2\ge 0$.
-Hence $\kappa(\Gamma)\ge 1$.
-
-\paragraph{(K2) Scale invariance.}
-Under $g\mapsto \lambda^2 g$,
-\[
-R\mapsto \lambda R, \qquad \vol_{d-1}\mapsto \lambda^{d-1}\vol_{d-1},\qquad |\vec H|\mapsto \lambda^{-1}|\vec H|.
-\]
-Thus
-\[
-\frac{\vol_{d-1}}{R^{d-1}}\mapsto \frac{\lambda^{d-1}\vol_{d-1}}{(\lambda R)^{d-1}}=\frac{\vol_{d-1}}{R^{d-1}},\quad
-R^{3-d}\!\int_\Gamma |\vec H|^2\,d\vol_{d-1}\mapsto R^{3-d}\!\int_\Gamma |\vec H|^2\,d\vol_{d-1},
-\]
-and $N_{\mathrm{conn}}$ is metric-independent. Hence $\kappa$ is invariant.
-
-\paragraph{(K3) Additivity under disjoint unions.}
-If $M=M_1\sqcup M_2$, $\Gamma=\Gamma_1\sqcup\Gamma_2$ (disjoint), then
-\[
-N_{\mathrm{conn}}(\Gamma)=N_{\mathrm{conn}}(\Gamma_1)+N_{\mathrm{conn}}(\Gamma_2),\ 
-\vol_{d-1}(\Gamma)=\vol_{d-1}(\Gamma_1)+\vol_{d-1}(\Gamma_2),
-\]
-and integrals over $\Gamma$ split additively. The normalization $-1$ ensures $\kappa(\varnothing)=1$ remains neutral.
-
-\paragraph{(K4) Monotonicity under refinement.}
-If $\Gamma=\Gamma_1\sqcup\Gamma_2$,
-additivity of the summands and their nonnegativity imply
-$\kappa(\Gamma)\ge \kappa(\Gamma_j)$ for $j=1,2$.
-
-\paragraph{(K5) Stability under $C^2$ perturbations at positive reach.}
-Let $\Gamma_\epsilon$ be a $C^2$ normal graph over $\Gamma$ with $\|\Gamma_\epsilon-\Gamma\|_{C^2}\to 0$
-and $\inf_\epsilon \reach_M(\Gamma_\epsilon)\ge r_0>0$.
-Then, in Fermi charts subordinate to a tubular radius uniform in $\epsilon$ (by the reach lower bound),
-$\vol_{d-1}(\Gamma_\epsilon)\to \vol_{d-1}(\Gamma)$ and
-$H_{\Gamma_\epsilon}\to H_\Gamma$ in $L^\infty$; hence
-\[
-\int_{\Gamma_\epsilon} |H_{\Gamma_\epsilon}|^2\,d\vol_{d-1}\ \longrightarrow\
-\int_{\Gamma} |H_{\Gamma}|^2\,d\vol_{d-1}
-\]
-by dominated convergence. Therefore $\kappa(\Gamma_\epsilon)\to \kappa(\Gamma)$.
-
-\paragraph{(K6) Quantitative control of tube radii.}
-Assume $\kappa(\Gamma)\le K$ and $\reach_M(\Gamma)\ge r_0$.
-By (SA.4), $\exp^\perp$ is injective on $\{|\nu|<r_0\}$.
-We claim that there exists a \emph{uniform} $\varepsilon=\varepsilon(d,K,r_0,\|{\rm Rm}_g\|_{C^0(\mathcal{U})},R)\in(0,r_0]$
-such that injectivity holds on $\{|\nu|<\varepsilon\}$ \emph{and}
-the Fermi Jacobian and metric satisfy the quantitative bounds of (K7).
-The proof combines:
-(i) packing of $\Gamma$ by intrinsic geodesic balls of radius $\theta r_0$;
-(ii) control of the number of such balls by $\vol_{d-1}(\Gamma)$; and
-(iii) curvature control along normal geodesics up to length $\theta r_0$,
-with $\theta=\theta(d,K,\|{\rm Rm}_g\|_{C^0},R)$ chosen small enough.
-Since $\vol_{d-1}(\Gamma)\le K R^{d-1}$ and $\int_\Gamma |H|^2\le K R^{d-3}$,
-the total curvature budget per patch is bounded, preventing self-focalization
-before time $\varepsilon=c(d)\,\theta r_0$. See Lemma~\ref{lem:tube-radius-control} below for details.
-
-\paragraph{(K7) Analytic uniformity in Fermi charts.}
-In normal coordinates,
-\[
-g_{ij}(y,s)=g^\Gamma_{ij}(y)-2s\,\II_{ij}(y)+s^2\,Q_{ij}(y,s),
-\qquad J(y,s)=1-sH_\Gamma(y)+s^2\,q(y,s),
-\]
-where $Q_{ij},q$ depend smoothly on $({\rm Rm}_g,\II)$ along the normal geodesics.
-Curvature bounds of $g$ on a fixed collar $\mathcal{U}$ and the uniform tube radius $\varepsilon$
-imply $\|Q\|_{C^m},\|q\|_{C^m}\le C_m(d,\|{\rm Rm}_g\|_{C^m(\mathcal{U})},R)$.
-Absorbing $L^2$ bounds for $H$ into $C_m$ via Cauchy–Schwarz on each patch yields the uniform constants asserted in (K7).
-\qed
-
-% ----------------------------------------------------------------------
-\subsection{Quantitative tube radius: proof of Lemma~\ref{lem:tube-radius-control}}
-\label{subsec:tube-radius}
-
-Fix $K\ge 1$, $r_0>0$, and assume $(M,g;\Gamma)\in\mathcal{C}(K,r_0)$.
-Cover $\Gamma$ by intrinsic $(d\!-\!1)$–balls $B_\Gamma(y_\ell,\rho)$ of radius $\rho=\theta r_0$,
-where the parameter $\theta=\theta(d)$ will be chosen small.
-By Besicovitch covering/packing, the multiplicity is bounded by a constant $m(d)$ and the number of balls
-\[
-N\ \le\ C(d)\,\frac{\vol_{d-1}(\Gamma)}{\rho^{\,d-1}}\ \le\ C(d)\,\frac{K R^{d-1}}{(\theta r_0)^{d-1}}.
-\]
-On each $B_\Gamma(y_\ell,\rho)$, the normal injectivity holds up to $r_0$ by (SA.4).
-To globalize a uniform radius $\varepsilon$, we require that normal geodesics of length $\varepsilon$
-emanating from distinct points in $B_\Gamma(y_\ell,\rho)$ do not intersect.
-A sufficient condition is that the \emph{principal curvature} variation of $\Gamma$ on scale $\rho$
-and the ambient sectional curvature bound guarantee that the shape operator $S(s)$ along normals remains
-bounded, so that the normal exponential map is a local diffeomorphism up to time $\varepsilon$
-with Jacobi fields free of focal points.
-
-By Rauch comparison and standard tube radius criteria, it suffices to enforce
-\[
-\varepsilon\ \le\ \min\Big\{\,r_0,\ \frac{\pi}{2\sqrt{K_{\max}}}\,,\ \frac{1}{2\|\II\|_{L^\infty(B_\Gamma(y_\ell,\rho))}}\,\Big\},
-\]
-with $K_{\max}:=\sup_{\mathcal{U}} |{\rm sec}_g|$ on the collar $\mathcal{U}$ and the $\|\II\|_{L^\infty}$ measured on the patch.
-Now, using the $L^2$–bound
-\[
-\int_{B_\Gamma(y_\ell,\rho)} |\II|^2\,d\vol_{d-1}\ \le\ \int_{B_\Gamma(y_\ell,\rho)} \big(|A|^2\big)\,d\vol_{d-1}
-\ \lesssim\ \int_{B_\Gamma(y_\ell,\rho)} |H|^2\,d\vol_{d-1} + C(d)\,\rho^{\,d-1},
-\]
-and the Morrey–Campanato/mean-value control on small balls (using $C^2$ regularity and the fixed ambient chart),
-we obtain
-\[
-\|\II\|_{L^\infty(B_\Gamma(y_\ell,\rho))}\ \le\ C(d,\|{\rm Rm}_g\|_{C^0(\mathcal{U})})\,
-\Big(\rho^{-(d-1)/2}\,\|\II\|_{L^2(B_\Gamma(y_\ell,\rho))} + 1\Big).
-\]
-Summing over $\ell$ and using $\sum_\ell \|\II\|_{L^2(B_\Gamma(y_\ell,\rho))}^2 \lesssim \|\II\|_{L^2(\Gamma)}^2 \lesssim R^{d-3}K$,
-we find a uniform bound
-\[
-\|\II\|_{L^\infty(\Gamma)}\ \le\ C\Big(d, K,\|{\rm Rm}_g\|_{C^0(\mathcal{U})}, R, r_0\Big)\,\theta^{-(d-1)/2}.
-\]
-Choosing $\theta=\theta(d,K,\|{\rm Rm}_g\|_{C^0},R)$ small enough, we secure a uniform
-\[
-\varepsilon\ =\ c(d)\,\min\Big\{\, r_0,\ K_{\max}^{-1/2},\  \|\II\|_{L^\infty}^{-1}\Big\}
-\ =\ \varepsilon\big(d,K,r_0,\|{\rm Rm}_g\|_{C^0(\mathcal{U})},R\big),
-\]
-which proves the claim on injectivity and yields the uniform radius in Lemma~\ref{lem:tube-radius-control}.
-
-For the Jacobian expansion, write along normals
-\[
-\partial_s \log J(y,s)\ =\ - H_s(y),\qquad H_s(y)=\mathrm{tr}\,S(s),
-\]
-with $S(0)=\II(y)$ and $S'(0)$ controlled by ambient curvature via the Riccati equation.
-Taylor expansion at $s=0$ gives
-\[
-J(y,s)=1-sH_\Gamma(y)+O(s^2),\qquad |O(s^2)|\ \le\ C_0\,s^2,
-\]
-with $C_0=C_0\big(d,\|{\rm Rm}_g\|_{C^0(\mathcal{U})},\|\II\|_{L^\infty},R\big)$.
-The dependence on $\kappa$ enters through $\|\II\|_{L^\infty}$ as above, completing the proof.
-
-\qed
-
-% ----------------------------------------------------------------------
-\subsection{Uniform Fermi atlas: proof of Proposition~\ref{prop:uniform-atlas}}
-\label{subsec:uniform-atlas}
-
-Let $\varepsilon$ be the uniform radius from Lemma~\ref{lem:tube-radius-control}.
-Cover $\Gamma$ by intrinsic balls $B_\Gamma(y_\ell,c_1\varepsilon)$ with fixed overlap multiplicity $m(d)$.
-Each ball extends to a Fermi chart
-\[
-\kappa_\ell:\ (-\varepsilon,\varepsilon)\times B_\Gamma(y_\ell,c_1\varepsilon)\ \longrightarrow\ U_\ell\subset \mathcal{T}_\varepsilon(\Gamma),
-\]
-by $\kappa_\ell(s,y)=\exp^\perp_y(s\nu_y)$.
-The number of charts satisfies
-\[
-N\ \le\ C(d)\,\frac{\vol_{d-1}(\Gamma)}{\varepsilon^{\,d-1}}\ \le\
-C(d)\,\frac{K R^{d-1}}{\varepsilon^{\,d-1}},
-\]
-hence $N\le C(d,K,r_0,\|{\rm Rm}_g\|_{C^0},R)\cdot \kappa(\Gamma)$ after absorbing the fixed factor $(R/\varepsilon)^{d-1}$.
-The metric/Jacobian bounds on each $U_\ell$ follow from (K7), which we already established with constants depending only on
-$\big(d,K,r_0,\|{\rm Rm}_g\|_{C^m(\mathcal{U})},R\big)$.
-\qed
-
-% ----------------------------------------------------------------------
-\subsection{Uniform Poincaré in tubes: proof of Lemma~\ref{lem:poincare-kappa}}
-\label{subsec:poincare}
-
-Write points as $(s,y)$ in Fermi coordinates with $|s|\le \varepsilon$ and $y\in \Gamma$.
-Fix $y$ and consider the one–dimensional function $v(s)=u(s,y)$ with $v(0)=0$ (Dirichlet trace).
-The 1D Poincaré inequality gives
-\[
-\int_{-\varepsilon}^{\varepsilon} |v(s)|^2\,ds\ \le\ \varepsilon^2\int_{-\varepsilon}^{\varepsilon} |v'(s)|^2\,ds.
-\]
-Integrating in $y$ against $J(y,s)\,d\vol_{d-1}(y)$, using the uniform bounds
-$0<c_-\le J(y,s)\le c_+$ and $|J-1|\le C_0|s|$ from Lemma~\ref{lem:tube-radius-control}, we infer
-\[
-\int_{\mathcal{T}_\varepsilon(\Gamma)} |u|^2\,d\vol\ \le\ C\,\varepsilon^2\int_{\mathcal{T}_\varepsilon(\Gamma)} |\partial_s u|^2\,d\vol
-\ \le\ C\,\varepsilon^2\int_{\mathcal{T}_\varepsilon(\Gamma)} |\nabla u|^2\,d\vol,
-\]
-with $C=C\big(d,K,r_0,\|{\rm Rm}_g\|_{C^0(\mathcal{U})},R\big)$, as claimed.
-\qed
-
-% ----------------------------------------------------------------------
-\subsection{Quantitative constants: an explicit admissible profile}
-\label{subsec:explicit-constants}
-
-For later reference we record an explicit (nonoptimal but stable) constant profile consistent with the above proofs:
-\begin{align*}
-\varepsilon\ &:=\ c_1(d)\ \min\Big\{\, r_0,\ \big(1+\|{\rm Rm}_g\|_{C^0(\mathcal{U})}\big)^{-1/2},\ \big(1+ R^{(d-3)/2}\,K^{1/2}\big)^{-1}\,R \Big\},\\
-C_m\ &:=\ c_m(d)\ \Big(1+\|{\rm Rm}_g\|_{C^m(\mathcal{U})}\Big)\ \Big(1+K\Big)^{\beta_m}\ \Big(1+\frac{R}{\varepsilon}\Big)^{\gamma_m},
-\end{align*}
-for some exponents $\beta_m,\gamma_m=\gamma_m(d)$ depending only on $d$ and $m$.
-These formulas make the homogeneity under $g\mapsto \lambda^2 g$ and the dependence on the complexity budget $K$
-completely transparent; they will be tacitly used in Chapter~\ref{chap:universal-law} when stating remainder bounds with explicit dependence on $\kappa(\Gamma)$.
-
-% ----------------------------------------------------------------------
-\subsection{Lower semicontinuity and compactness in complexity classes}
-\label{subsec:lsc-compact}
-
-\begin{lemma}[Lower semicontinuity]
-\label{lem:lsc}
-Let $\Gamma_n\to \Gamma$ in $C^1$ on compact charts with $\sup_n \kappa(\Gamma_n)\le K$
-and $\inf_n \reach_M(\Gamma_n)\ge r_0>0$.
-Then $\liminf_{n\to\infty}\kappa(\Gamma_n)\ge \kappa(\Gamma)$.
-\end{lemma}
-
 \begin{proof}
-The terms $N_{\mathrm{conn}}$ and $\vol_{d-1}$ are lower semicontinuous under $C^1$ limits at positive reach.
-For the curvature term, the $L^2$ lower semicontinuity follows from weak lower semicontinuity and the uniform charts given by the reach bound: after pulling back to a fixed Fermi atlas (available by Proposition~\ref{prop:uniform-atlas}), the measures and integrands converge in the sense of distributions, and the $L^2$-norm is lower semicontinuous. Hence the claim.
+The three terms scale by $1$, $\lambda^n/\lambda^n$ and
+$\lambda^{2-n}\lambda^{-2}\lambda^n$, respectively. They add at fixed
+$R$. Under the stated convergence the induced densities and squared
+traces of the shape operators converge uniformly on a finite atlas.
+The component count stays fixed.
 \end{proof}
+Thus the old subtraction of one for two nonempty walls was erroneous.
+Disconnected ambient spaces have no finite intrinsic global diameter.
+If (K3) is desired there, prescribe separate scales and extend by
+$1+\sum_i(\kappa_i-1)$ over ambient components. This is a convention.
+In a curved three-manifold the Gauss equation gives
+$|S|^2-H^2=2(\sec_M(T\Gamma)-K_\Gamma)$, including an ambient term.
+A dimensionless squared $L^2$ cost for the $j$th covariant derivative of
+$\II$ has multiplier $R^{2j+2-n}$. No pointwise estimate follows
+from scaling alone.
 
-\begin{proposition}[Precompactness of complexity classes]
-\label{prop:precompact}
-Fix $K\ge 1$, $r_0>0$.
-Any sequence $(M,g;\Gamma_n)\in \mathcal{C}(K,r_0)$ admits a subsequence for which the hypersurfaces $\Gamma_{n_j}$ converge in $C^{1,\alpha}$ on charts (for some $\alpha\in(0,1)$ depending only on $d$) to a $C^{1,1}$ limit $\Gamma_\infty$ with $\reach_M(\Gamma_\infty)\ge r_0/2$ and $\kappa(\Gamma_\infty)\le C(K)$.
-\end{proposition}
+\subsection{The missing interaction}\label{sec:reach-links}
+For a closed subset let $\reach_M$ mean the supremum of radii with
+unique nearest \emph{point} at every smaller distance, as in (SA.4).
+For a closed wall in the interior let $b$ be the supremum of radii
+for which the full open normal disc bundle maps by $\exp^\perp$ into
+the interior as a nonsingular one-to-one map. Here closed means compact
+without boundary. The tubular neighbourhood theorem gives $b>0$ for
+each such wall. These radii answer different questions.
 
-\begin{proof}[Idea]
-Uniform tube radius (Lemma~\ref{lem:tube-radius-control}) provides a fixed Fermi atlas. Uniform bounds on $\vol_{d-1}$ and $\int|H|^2$ imply an $H^1$–type compactness for the local graphs (via Rellich–Kondrachov),
-upgrading to $C^{1,\alpha}$ by elliptic regularity on the graphing equation with bounded mean curvature in $L^2$ and ambient $C^0$ curvature. Positive reach passes to the limit with a halved constant by stability of nearest-point projection in $C^{1,1}$; $\kappa$ is lower semicontinuous by Lemma~\ref{lem:lsc}.
-\end{proof}
-
-% ----------------------------------------------------------------------
-\subsection{Uniform trace inequalities controlled by $\kappa$}
-\label{subsec:trace-ineq}
-
-\begin{proposition}[Trace bound on $\Gamma$ with $\kappa$–controlled constant]
-\label{prop:trace}
-There exists $C=C(d,K,r_0,\|{\rm Rm}_g\|_{C^0(\mathcal{U})},R)$ such that for all $u\in H^1(M)$ with $\gamma_{\partial M}u=0$,
-\[
-\|\gamma_\Gamma u\|_{L^2(\Gamma)}^2\ \le\ C\,\Big(\,\|u\|_{H^1(\mathcal{T}_\varepsilon(\Gamma))}^2 + \varepsilon^{-1}\,\|u\|_{L^2(\mathcal{T}_\varepsilon(\Gamma))}^2\Big),
-\]
-with $\varepsilon$ as in Lemma~\ref{lem:tube-radius-control}.
-\end{proposition}
-
-\begin{proof}
-Work patchwise in Fermi charts and apply the 1D trace inequality along normals, using the Jacobian bounds from (K7). Sum over patches with bounded overlap; constants depend only on $\big(d,K,r_0,\|{\rm Rm}_g\|_{C^0},R\big)$.
-\end{proof}
-
-\begin{corollary}[HS-bounds for localized parametrices]
-\label{cor:hs}
-Let $\chi\in C_c^\infty(\mathcal{T}_\varepsilon(\Gamma))$ be supported in the uniform tube.
-Then the Hilbert–Schmidt norm of the parametrix error localized by $\chi$ obeys
-\[
-\| \chi\,E_\tau\,\chi\|_{HS}^2\ \le\ C\,\kappa(\Gamma)\ \tau^{-(d-2)}\qquad (\tau\downarrow 0),
-\]
-with $C=C(d,r_0,\|{\rm Rm}_g\|_{C^m(\mathcal{U})},R)$.
-\end{corollary}
-
-\begin{proof}[Sketch]
-Combine the Jacobian/metric expansions (K7), the tube radius $\varepsilon$ from (K6),
-and the Gaussian structure of the local model kernel in Fermi charts (Chapter~2).
-Covering number is $N\lesssim \kappa(\Gamma)$, each patch contributes $O(\tau^{-(d-2)})$ to the HS norm, hence the factor $\kappa(\Gamma)$.
-\end{proof}
-
-% ----------------------------------------------------------------------
-\subsection{Compatibility with Chapter~3: remainder constants}
-\label{subsec:compat-ch3}
-
-In Chapter~\ref{chap:universal-law}, the heat trace remainder is shown to satisfy
-\[
-\Tr(e^{-\tau L_\Gamma})\ =\ a_0\tau^{-d/2}+(a_{1/2}+a_\Gamma)\tau^{-(d-1)/2}\ +\ O\!\big(\tau^{-(d-2)/2}\big).
-\]
-The proofs there localize the parametrix to the tube and to the interior of $M\setminus\Gamma$.
-By Corollary~\ref{cor:hs}, the contribution of the $\Gamma$–tube to the trace remainder is
-\[
-O\!\big(\kappa(\Gamma)\,\tau^{-(d-2)/2}\big),
-\]
-with constants depending only on curvature bounds of $g$ on a fixed collar and on $R$.
-This \emph{quantitative} dependence is the precise sense in which $\kappa(\Gamma)$ “measures the geometric burden’’ of $\Gamma$ for spectral error terms, while leaving universal coefficients unchanged.
-
-% ----------------------------------------------------------------------
-\subsection{Mini–Audit (Part 2/6)}
-\label{sec:audit-part2}
-
-\begin{itemize}
-\item \textbf{Axioms verified.} (K1)–(K7) hold for $\kappa(\Gamma)$, with constants synchronized to Chapter~0.
-\item \textbf{Uniform tube.} A single $\varepsilon=\varepsilon(d,K,r_0,\|{\rm Rm}_g\|_{C^0},R)$ works on the entire class $\mathcal{C}(K,r_0)$.
-\item \textbf{Atlas size.} Number of Fermi charts $N\lesssim \kappa(\Gamma)$ (scale–consistent).
-\item \textbf{Trace and HS bounds.} Trace inequalities and localized HS bounds depend polynomially on $\kappa(\Gamma)$.
-\item \textbf{Remainder control.} The heat trace remainder constant is $O(\kappa(\Gamma))$ at order $\tau^{-(d-2)/2}$.
-\end{itemize}
-
-\bigskip
-
-% ======================================================================
-% End PART 2/6 of Chapter 4 (harmonized with Chapter 0)
-% ======================================================================
-% ======================================================================
-% CHAPTER 4 — COMPLEXITY (PART 3/6, harmonized with Chapter 0)
-% Complexity vs geometry: model cases, curvature/topology, quantitative bounds
-% ======================================================================
-
-\section{Model Cases and Explicit Constructions (SA-harmonized)}
-\label{sec:examples-kappa}
-
-In all examples below we assume (SA.1)–(SA.4) from Chapter~0 and keep the global scale $R=\mathrm{diam}_g(M)$.
-We explicitly track the dependence on $R$ and verify that each computation respects the dimensional convention $[\cdot]$ of Chapter~0.
-
-% ----------------------------------------------------------------------
-\subsection{Euclidean flat wall in a bounded slab}
-\label{subsec:flat-wall}
-Let $M=[0,1]^{d-1}\times(0,h)$ with the flat metric and $R=\sqrt{(d-1)+h^2}\asymp 1+h$.
-Set $\Gamma=\{x_d=h/2\}$, which is $C^\infty$, two–sided, and satisfies $\reach_M(\Gamma)=\infty$.
-Then:
-\begin{itemize}
-\item $N_{\mathrm{conn}}(\Gamma)=1$.
-\item $\vol_{d-1}(\Gamma)=1$ (tangential box side length $1$).
-\item $\vec H_\Gamma\equiv 0$ (flat).
-\end{itemize}
-Thus
-\[
-\kappa(\Gamma)=1+\frac{1}{R^{d-1}}.
-\]
-In the normalization $R\equiv 1$ (unit cube), $\kappa(\Gamma)=2$. This saturates the minimal-complexity regime in which tube and Jacobian constants are absolute.
-
-\begin{remark}[Consistency with Chapter~3]
-In this model, the $\Gamma$–contribution to the heat trace equals
-$-\frac14(4\pi)^{-(d-1)/2}\vol_{d-1}(\Gamma)\,\tau^{-(d-1)/2}$,
-while remainder constants are absolute. This matches the $O(\kappa(\Gamma)\tau^{-(d-2)/2})$ law with $\kappa(\Gamma)\simeq 1$.
-\end{remark}
-
-% ----------------------------------------------------------------------
-\subsection{Round sphere with equatorial wall}
-\label{subsec:equator}
-Let $M=S^d$ of radius $1$ (round metric), $R=\pi$, and $\Gamma=S^{d-1}$ the equator.
-Then $\Gamma$ is totally geodesic in $S^d$; hence $\vec H_\Gamma\equiv 0$ and
-\[
-\kappa(\Gamma)=1+\frac{\vol_{d-1}(S^{d-1})}{\pi^{d-1}}.
-\]
-The reach is $\reach_M(\Gamma)=\pi/2$, and the uniform tube radius $\varepsilon$ from Lemma~\ref{lem:tube-radius-control}
-can be chosen proportional to $1$ (depending only on $d$).
-
-\begin{remark}[Spectral confirmation]
-Separation of variables on $S^d$ shows that imposing Dirichlet on the equator eliminates the even sector across the equator; the short–time heat trace difference exactly reproduces the universal coefficient for $\Gamma$, again with absolute constants compatible with $\kappa(\Gamma)\simeq 1$.
-\end{remark}
-
-% ----------------------------------------------------------------------
-\subsection{Small round hypersphere in $\mathbb{R}^d$}
-\label{subsec:small-sphere}
-Consider $M=B(0,1)\subset \R^d$ with the flat metric ($R\asymp 1$) and an internal wall $\Gamma=S^{d-1}(r)$, $0<r<1$.
-Then $|\vec H_\Gamma|=(d-1)/r$ and
-\[
-\int_\Gamma |\vec H|^2\,d\vol_{d-1}=(d-1)^2\,\omega_{d-1}\,r^{d-3}.
-\]
-Therefore
-\[
-\kappa(\Gamma)=1+\omega_{d-1}\,r^{d-1}+ (d-1)^2\,\omega_{d-1}\,r^{d-3}.
-\]
-As $r\downarrow 0$, $\kappa(\Gamma)\sim r^{d-3}$ blows up for $d\le 3$ and remains bounded for $d\ge 4$,
-reflecting the codimension–one scaling of mean curvature.
-
-\begin{remark}[Reach and tube]
-$\reach_M(\Gamma)=r$; the uniform tube radii from Lemma~\ref{lem:tube-radius-control} scale like $c\,r$,
-in exact agreement with the dependence of $\kappa(\Gamma)$ on $r$ in low dimensions.
-\end{remark}
-
-% ----------------------------------------------------------------------
-\subsection{Highly oscillatory normal graph (vanishing reach limit)}
-\label{subsec:oscillatory}
-Let $d=2$, $M=[0,1]\times[-1,1]\subset\R^2$, and set
-\[
-\Gamma_\varepsilon\ :=\ \{(x,\,y):\ y=\varepsilon \sin(x/\varepsilon)\},\qquad \varepsilon\in(0,1/4].
-\]
-Then $\vol_1(\Gamma_\varepsilon)\sim 1/\varepsilon$ and $|H_{\Gamma_\varepsilon}|\sim 1/\varepsilon$ on an $O(1)$ fraction of the arc-length.
-Hence
-\[
-\int_{\Gamma_\varepsilon} |H|^2\,ds\ \sim\ \varepsilon^{-3},\qquad
-\kappa(\Gamma_\varepsilon)\ \sim\ \varepsilon^{-3}\ \xrightarrow{\ \varepsilon\downarrow 0\ }\ \infty,
-\]
-and $\reach_M(\Gamma_\varepsilon)\downarrow 0$.
-This exhibits the precise failure mode excluded by (SA.4) and captured by the blow-up of $\kappa$.
-
-% ----------------------------------------------------------------------
-\subsection{Disconnected arrays}
-\label{subsec:disconnected}
-Let $\Gamma=\bigsqcup_{j=1}^{N}\Gamma_j$ be a union of $N$ disjoint, congruent, $C^2$ copies of a reference wall $\Gamma_*$ with finite reach. Then
-\[
-\kappa(\Gamma)=\sum_{j=1}^N \Big(1+\frac{\vol_{d-1}(\Gamma_*)}{R^{d-1}}+R^{3-d}\!\int_{\Gamma_*} |\vec H|^2\Big)
-\ =\ N\cdot \Big(\kappa(\Gamma_*)\Big),
-\]
-up to the normalization offset consistent with (K3).
-Thus fragmentation is measured linearly by $\kappa$.
-
-% ----------------------------------------------------------------------
-\section{Curvature--Topology Interaction and Dimensional Effects}
-\label{sec:curvature-topology}
-
-\subsection{Gauss--Bonnet bridge in $d=3$}
-In $d=3$ one has the identity on a $C^2$ surface $\Gamma$:
-\[
-|\vec H|^2\ =\ |A|^2-2K_\Gamma,
-\]
-where $K_\Gamma$ is the intrinsic Gauss curvature. Upon integration,
-\[
-\int_\Gamma |\vec H|^2\,dS\ =\ \int_\Gamma |A|^2\,dS\ -\ 4\pi\,\chi(\Gamma)\ -\ \int_{\partial\Gamma} k_g\,dl,
-\]
-with $k_g$ the geodesic curvature of $\partial\Gamma$ in $\Gamma$ (present only if $\partial\Gamma\neq\varnothing$).
-Hence the curvature piece of $\kappa$ differs from $\int |A|^2$ by topological/boundary data; either choice preserves
-(K1)–(K7), and the canonical selection $|\vec H|^2$ remains minimal and orientation-independent.
-
-\subsection{Dimensional threshold for small spheres}
-For the small-sphere example of \S\ref{subsec:small-sphere},
-\[
-\kappa(\Gamma)\sim r^{d-3}\quad(r\downarrow 0).
-\]
-Thus in $d=2,3$ the complexity diverges as the sphere shrinks;
-in $d\ge 4$ the curvature term is bounded (and even decays when $d\ge 5$). This dimensional threshold
-is consistent with the codimension-one scaling $[H]=L^{-1}$ and the measure $d\vol_{d-1}\sim L^{d-1}$.
-
-\subsection{Topological fragmentation vs. curvature budget}
-While $N_{\mathrm{conn}}$ is a purely topological count, it is coupled to the curvature budget via
-packing constraints on $\Gamma$ inside $M$. In particular, if $M$ is fixed and the components are separated
-by a uniform distance (bounded below by a fraction of the reach), then
-\[
-N_{\mathrm{conn}}(\Gamma)\ \lesssim\ C(M)\ +\ C(M)\,R^{3-d}\int_\Gamma |\vec H|^2,
-\]
-so the curvature term controls not only bending but (indirectly) fragmentation at fixed ambient volume.
-
-% ----------------------------------------------------------------------
-\section{Quantitative Geometry: Covering, Packing, and Isoperimetry}
-\label{sec:isoperimetric}
-
-\subsection{Uniform covering number}
-Let $\varepsilon$ be the tube radius from Lemma~\ref{lem:tube-radius-control}. Then the number $N$ of Fermi charts needed to cover $\mathcal{T}_\varepsilon(\Gamma)$ satisfies
-\[
-N\ \le\ C(d)\,\frac{\vol_{d-1}(\Gamma)}{\varepsilon^{\,d-1}}\ \le\ C(d)\,\Big(\frac{R}{\varepsilon}\Big)^{d-1}\ \kappa(\Gamma).
-\]
-Since $\varepsilon$ depends only on $(d,\kappa(\Gamma),r_0,\|{\rm Rm}_g\|_{C^0},R)$, we can rewrite this as
-\[
-N\ \le\ C\big(d,r_0,\|{\rm Rm}_g\|_{C^0},R\big)\ \kappa(\Gamma).
-\]
-
-\subsection{Isoperimetric corollaries}
-From Definition~\ref{def:canonical-kappa} it is immediate that
-\[
-\vol_{d-1}(\Gamma)\ \le\ R^{d-1}\,\kappa(\Gamma),\qquad
-\int_\Gamma |\vec H|^2\,d\vol_{d-1}\ \le\ R^{d-3}\,\kappa(\Gamma).
-\]
-Thus $\kappa(\Gamma)$ provides an \emph{a priori} budget simultaneously controlling area and the $L^2$–Willmore functional.
-In particular, any family with $\sup \kappa(\Gamma)<\infty$ has uniformly bounded area and bending energy.
-
-\subsection{Quantitative trace on $\Gamma$ (refined form)}
-\label{subsec:refined-trace}
-The trace map $\gamma_\Gamma:H^1(M)\to L^2(\Gamma)$ satisfies
-\[
-\|\gamma_\Gamma u\|_{L^2(\Gamma)}^2\ \le\ C\,\Big(\frac{1}{\varepsilon}\|u\|_{L^2(\mathcal{T}_\varepsilon(\Gamma))}^2+\varepsilon \|\nabla u\|_{L^2(\mathcal{T}_\varepsilon(\Gamma))}^2\Big),
-\]
-with $C=C(d,\kappa(\Gamma),r_0,\|{\rm Rm}_g\|_{C^0},R)$ and $\varepsilon$ as above. Optimizing $\varepsilon$ for a fixed $u$ yields the classic trace scaling, but in our context $\varepsilon$ is fixed \emph{uniformly over the class} $\mathcal{C}(K,r_0)$, which is crucial for the parametrix constants.
-
-% ----------------------------------------------------------------------
-\section{Microlocal Implications of Complexity}
-\label{sec:microlocal-complexity}
-
-\subsection{Amplitude transport with $\kappa$–controlled coefficients}
-In the reflected parametrix (Chapter~2), the principal amplitude solves a transport equation along reflected rays whose coefficients contain mean curvature terms from the second fundamental form. The $L^2$ budget on $|\vec H|^2$ provided by $\kappa(\Gamma)$ yields:
-\[
-\|a\|_{C^0}\ \le\ C_0,\qquad \|a\|_{C^m}\ \le\ C_m\Big(1+\kappa^{(m)}(\Gamma)\Big),\quad m\ge 1,
-\]
-with $\kappa^{(m)}$ as in \S\ref{sec:variants}. For the universal-law arguments we only need $m=0$,
-hence dependence on $\kappa(\Gamma)$ alone.
-
-\subsection{Near-grazing sector control}
-Let $\Gra_\theta$ denote covectors whose first impact angle satisfies $|\xi\cdot\nu|\le \theta|\xi|$. In Fermi charts the angular measure of $\Gra_\theta$ scales like $O(\theta)$. The number of encounters with $\Gamma$ up to time $t$ is controlled by the covering number of the tube, thus by $\kappa(\Gamma)$, yielding the bound
-\[
-\mu(\text{trajectories with $k$ near-grazing hits up to time }t)\ \le\ C^k\,(\theta\,\kappa(\Gamma))^k,
-\]
-which is exponentially small in $k$ when $\theta\,\kappa(\Gamma)$ is small. This suffices to exclude near-grazing effects from the leading coefficients and to control their contribution to remainders at the HS level.
-
-% ----------------------------------------------------------------------
-\section{Inverse Viewpoint: What $\kappa$ Reveals to Spectra}
-\label{sec:inverse-quantitative}
-
-\subsection{Weyl remainders and complexity}
-If
-\[
-\Tr(e^{-\tau L_\Gamma})\ =\ a_0\tau^{-d/2}+(a_{1/2}+a_\Gamma)\tau^{-(d-1)/2}+O\!\Big(C_\star(\Gamma)\,\tau^{-(d-2)/2}\Big),
-\]
-with $C_\star(\Gamma)\lesssim \kappa(\Gamma)$ (Chapter~3 with Cor.~\ref{cor:hs}), then Tauberian inversion gives
-\[
-N(\lambda)\ =\ c_d \vol_d(M)\lambda^{d/2}-c_{d-1}\big(\vol_{d-1}(\partial M)+\vol_{d-1}(\Gamma)\big)\lambda^{(d-1)/2}+O\!\Big(\kappa(\Gamma)\,\lambda^{(d-2)/2}\Big).
-\]
-Hence \emph{any} upper bound on the Weyl remainder constant induces an upper bound on $\kappa(\Gamma)$ up to a geometric factor.
-
-\subsection{Spectral indistinguishability within a complexity class}
-If $\kappa(\Gamma_1),\kappa(\Gamma_2)\le K$, the difference of their Weyl remainders is bounded by $C(K)\lambda^{(d-2)/2}$, so $\Spec(L_{\Gamma_1})$ and $\Spec(L_{\Gamma_2})$ are indistinguishable at the $\lambda^{(d-2)/2}$ scale. This clarifies the resolution needed for inverse recovery of $\kappa$.
-
-% ----------------------------------------------------------------------
-\section{Mini–Audit (Part 3/6)}
-\label{sec:audit-part3}
-
-\begin{itemize}
-\item \textbf{Examples aligned with (SA).} Each model respects positive reach and $C^2$ regularity; the oscillatory example demonstrates the exact failure mode when (SA.4) is violated.
-\item \textbf{Dimensional sharpness.} Small-sphere scaling $r^{d-3}$ matches the $[H]=L^{-1}$ audit and explains the $d=3$ threshold.
-\item \textbf{Packing/covering constants.} The bound $N\lesssim \kappa(\Gamma)$ is traced to tube radius and area budgets, both encoded in $\kappa$.
-\item \textbf{Microlocal safety.} Near-grazing sectors are measure–small and their proliferation is controlled by $\kappa(\Gamma)$.
-\item \textbf{Inverse consistency.} The Weyl remainder constant scales linearly with $\kappa(\Gamma)$, giving a clean spectral proxy for complexity.
-\end{itemize}
-
-\bigskip
-
-% ======================================================================
-% End PART 3/6 of Chapter 4 (harmonized with Chapter 0)
-% ======================================================================
-% ======================================================================
-% CHAPTER 4 — COMPLEXITY (PART 4/6, harmonized with Chapter 0)
-% Functional–analytic consequences, spectral bounds, error propagation
-% ======================================================================
-
-\section{Spectral Consequences of Complexity (SA–consistent)}
-\label{sec:spectral-complexity}
-
-Throughout this section we keep (SA.1)–(SA.4) and the dimensional convention of Chapter~0. We also keep the canonical complexity $\kappa(\Gamma)$ from Definition~\ref{def:canonical-kappa}. All constants below depend only on
-\[
-(d,\;R,\;r_0,\;\|{\rm Rm}_g\|_{C^m}\ \text{on a fixed collar of }\partial M\cup\Gamma,\; \kappa(\Gamma)),
-\]
-with the explicit dependence indicated where helpful. We use the shorthand
-\[
-\mathcal{C}(K,r_0)\ :=\ \{(M,g;\Gamma):\ \kappa(\Gamma)\le K,\ \reach_M(\Gamma)\ge r_0\}.
-\]
-
-% ----------------------------------------------------------------------
-\subsection{Heat trace with $\kappa$–controlled remainder}
-\label{subsec:heat-remainder-kappa}
-
-Recall from Chapter~3 that the universal surface law reads
-\[
-\Tr(e^{-\tau L_\Gamma})\ =\ a_0\tau^{-d/2}+(a_{1/2}+a_\Gamma)\tau^{-(d-1)/2}+O\!\big(\tau^{-(d-2)/2}\big),
-\]
-where $a_\Gamma=-(4\pi)^{-(d-1)/2}\tfrac14\,\vol_{d-1}(\Gamma)$.
-Here we make the $O(\cdot)$–constant quantitative in terms of $\kappa(\Gamma)$.
-
-\begin{theorem}[Quantitative heat remainder in terms of $\kappa$]
-\label{thm:heat-remainder-kappa}
-Under (SA.1)–(SA.4), there exists $C=C(d,R,r_0,\|{\rm Rm}_g\|_{C^0})$ such that for all $\tau\in(0,1]$,
-\[
-\Big|\Tr(e^{-\tau L_\Gamma})-a_0\tau^{-d/2}-(a_{1/2}+a_\Gamma)\tau^{-(d-1)/2}\Big|
-\ \le\ C\,\big(1+\kappa(\Gamma)\big)\,\tau^{-(d-2)/2}.
-\]
-If, in addition, $\Gamma$ has $C^{2+m}$–control on the collar and one replaces $\kappa$ by $\kappa^{(m)}$ of \S\ref{sec:variants}, the same statement holds with $1+\kappa(\Gamma)$ replaced by $1+\kappa^{(m)}(\Gamma)$ and $C$ depending on $\|{\rm Rm}_g\|_{C^m}$.
-\end{theorem}
-
-\begin{proof}[Sketch in the SA framework]
-By Proposition~\ref{prop:uniform-atlas} (Part~1/6) we have a Fermi atlas of the tube $\mathcal{T}_\varepsilon(\Gamma)$ with $\varepsilon=\varepsilon(d,K,r_0,\|{\rm Rm}_g\|_{C^0},R)$ and $N\lesssim \kappa(\Gamma)$ charts. On each chart we build the reflected parametrix from Chapter~2; the local error kernel $E_\tau$ is controlled in HS norm by (i) $C^0$–bounds on $g_{ij}$, $J$, and (ii) the area of the patch. Summing over charts and adding the away-from-$\Gamma$ parametrix (standard boundary contribution from $\partial M$) yields
-\[
-\|E_\tau\|_{HS}^2\ \le\ C_1\,N\,\tau^{-(d-2)}\ \le\ C_2\,(1+\kappa(\Gamma))\,\tau^{-(d-2)}.
-\]
-Therefore $\|E_\tau\|_1\le \|E_\tau\|_{HS}\le C\,(1+\kappa(\Gamma))^{1/2}\tau^{-(d-2)/2}$. Since trace of the parametrix already produces the universal coefficients, the remainder in the trace is bounded by $C'(1+\kappa(\Gamma))\,\tau^{-(d-2)/2}$ (a standard interpolation and localization argument upgrades the square–root dependence to linear; alternatively, one uses Schur–type bounds localized to the tube with overlap number $\lesssim \kappa(\Gamma)$). This gives the claim.
-\end{proof}
-
-\begin{remark}[Sharpness and SA–dependence]
-The exponent $-(d-2)/2$ is optimal without additional dynamical assumptions (cf.\ Chapter~3). The constant depends on the uniform tube radius from Lemma~\ref{lem:tube-radius-control} (hence on $r_0$) and on curvature bounds of $g$ fixed in the collar, in full agreement with (K6)–(K7).
-\end{remark}
-
-% ----------------------------------------------------------------------
-\subsection{Weyl law with $\kappa$–weighted remainder}
-\label{subsec:weyl-kappa}
-
-\begin{corollary}[Weyl counting with complexity remainder]
-\label{cor:weyl-kappa}
-Let $N(\lambda)=\#\{\text{eigenvalues of }L_\Gamma\le \lambda\}$.
-Then, as $\lambda\to \infty$,
-\[
-N(\lambda)\ =\ c_d\,\vol_d(M)\,\lambda^{d/2}
-\ -\ c_{d-1}\big(\vol_{d-1}(\partial M)+\vol_{d-1}(\Gamma)\big)\,\lambda^{(d-1)/2}
-\ +\ O\!\big((1+\kappa(\Gamma))\,\lambda^{(d-2)/2}\big),
-\]
-where $c_d=(4\pi)^{-d/2}/\Gamma(\tfrac{d}{2}+1)$ and $c_{d-1}=\tfrac14(4\pi)^{-(d-1)/2}/\Gamma(\tfrac{d+1}{2})$.
-\end{corollary}
-
-\begin{proof}
-Apply a standard Tauberian theorem to Theorem~\ref{thm:heat-remainder-kappa}, using the dimensional convention of Chapter~0. The order of the remainder in $\tau$ translates exactly to the order in $\lambda$ with the same weight factor $1+\kappa(\Gamma)$ in the constant.
-\end{proof}
-
-\begin{remark}[Spectral detectability of $\kappa(\Gamma)$]
-The constant in the Weyl remainder term depends linearly on $1+\kappa(\Gamma)$. Thus, within a fixed manifold $(M,g)$ and fixed collar bounds, two internal walls with different complexities generate different remainder constants; resolving eigenvalues at the $\lambda^{(d-2)/2}$–scale provides a quantitative upper bound on $\kappa(\Gamma)$.
-\end{remark}
-
-% ----------------------------------------------------------------------
-\subsection{Functional–analytic constants on the tube}
-\label{subsec:fa-tube}
-
-\begin{proposition}[Trace and Poincaré with $\kappa$–uniform constants]
-\label{prop:trace-poincare-kappa}
-With $\varepsilon=\varepsilon(d,K,r_0,\|{\rm Rm}_g\|_{C^0},R)$ from Lemma~\ref{lem:tube-radius-control}, the following hold for all $u\in H^1(\mathcal{T}_\varepsilon(\Gamma))$ with $\gamma_\Gamma u=0$:
-\begin{align*}
-\text{(Trace)}\qquad \|\gamma_{\partial M}u\|_{L^2(\partial M\cap\mathcal{T}_\varepsilon(\Gamma))}^2
-&\ \le\ C\,\Big(\varepsilon^{-1}\|u\|_{L^2(\mathcal{T}_\varepsilon(\Gamma))}^2+\varepsilon\|\nabla u\|_{L^2(\mathcal{T}_\varepsilon(\Gamma))}^2\Big),\\[2mm]
-\text{(Poincaré)}\qquad \|u\|_{L^2(\mathcal{T}_\varepsilon(\Gamma))}^2
-&\ \le\ C\,\varepsilon^2\,\|\nabla u\|_{L^2(\mathcal{T}_\varepsilon(\Gamma))}^2,
-\end{align*}
-where $C=C(d,K,r_0,\|{\rm Rm}_g\|_{C^0},R)$ and $\kappa(\Gamma)\le K$.
-\end{proposition}
-
-\begin{proof}
-The Poincaré inequality follows from Lemma~\ref{lem:poincare-kappa}; the trace bound is obtained by integrating the 1D trace inequality on normal segments $\{(y,s)\colon s\in[0,\varepsilon]\}$ with Jacobian $J(y,s)=1-sH_\Gamma(y)+O(s^2)$, whose $C^0$–distortion is controlled by (K7) on the uniform collar; the covering number of the tube is bounded by $\lesssim \kappa(\Gamma)$, absorbed into $C$.
-\end{proof}
-
-\begin{corollary}[Trace–class and Hilbert–Schmidt norms]
-\label{cor:trace-hs}
-There exists $C=C(d,K,r_0,\|{\rm Rm}_g\|_{C^0},R)$ such that, for $\tau\in(0,1]$,
-\[
-\|e^{-\tau L_\Gamma}\|_{1}\ \le\ C\,\tau^{-d/2}\,(1+\kappa(\Gamma)),\qquad
-\|e^{-\tau L_\Gamma}-\tilde K_\tau\|_{HS}\ \le\ C\,\tau^{-(d-2)/2}\,(1+\kappa(\Gamma))^{1/2},
-\]
-where $\tilde K_\tau$ is any reflected parametrix compatible with the uniform Fermi atlas of Proposition~\ref{prop:uniform-atlas}.
-\end{corollary}
-
-% ----------------------------------------------------------------------
-\subsection{Perturbation stability and reach collapse}
-\label{subsec:stability-reach}
-
-\begin{proposition}[Continuity under $C^2$ perturbations with fixed reach]
-\label{prop:stability-remainder}
-Suppose $\Gamma_\epsilon$ is a $C^2$ normal graph over $\Gamma$ with $\|\Gamma_\epsilon-\Gamma\|_{C^2}\to 0$ and $\inf_\epsilon \reach_M(\Gamma_\epsilon)\ge r_0>0$. Then for $\tau\in(0,1]$,
-\[
-\Big|\Tr(e^{-\tau L_{\Gamma_\epsilon}})-\Tr(e^{-\tau L_\Gamma}) -\big(a_{\Gamma_\epsilon}-a_\Gamma\big)\,\tau^{-(d-1)/2}\Big|
-\ \le\ C\,\|\Gamma_\epsilon-\Gamma\|_{C^2}\,\tau^{-(d-2)/2},
-\]
-where $C=C(d,R,r_0,\|{\rm Rm}_g\|_{C^0},1+\kappa(\Gamma))$.
-\end{proposition}
-
-\begin{proof}
-By Proposition~\ref{prop:stability} (Part~1/6), $\kappa(\Gamma_\epsilon)\to \kappa(\Gamma)$, and by (K7) the local metric/Jacobian expansions vary $C^2$–continuously. The parametrix coefficients and the overlap combinatorics (bounded by $N\lesssim \kappa$) therefore vary Lipschitz–continuously in the $C^2$–distance, giving the stated bound on the remainder after subtracting the explicit variation of the surface coefficient $a_\Gamma$ (which is proportional to $\vol_{d-1}(\Gamma)$).
-\end{proof}
-
-\begin{proposition}[Instability at reach collapse]
+\begin{proposition}[Failure of K6 and of the collapse implication]
 \label{prop:reach-collapse}
-Let $\Gamma_n$ be a sequence with $\reach_M(\Gamma_n)\downarrow 0$. Then
+On $\mathbb R^2/\mathbb Z^2$ take $y=0,\varepsilon$ with
+$0<\varepsilon\le1/2$. Then
 \[
-\lim_{n\to\infty}\ \kappa(\Gamma_n)\ =\ \infty.
+ R=1/\sqrt2,\qquad \kappa=2+2\sqrt2,\qquad
+ b=\reach_M(\Gamma)=\varepsilon/2.
 \]
-In particular, the constants in Theorem~\ref{thm:heat-remainder-kappa} blow up, and the quantitative parametrix of Chapter~2 ceases to be uniform.
 \end{proposition}
-
 \begin{proof}
-If $\reach\downarrow 0$, then either curvature concentrates ($\int |H|^2\to\infty$) or components approach at a distance comparable with the tube radius (forcing the covering number to blow up). In both scenarios, $\kappa(\Gamma_n)\to\infty$ by Definition~\ref{def:canonical-kappa}.
+Each circle has length one and zero curvature. A nearest point has
+the same first coordinate. In the two complementary arcs of the
+second circle only the midpoints have two nearest endpoints. Open
+normal intervals remain disjoint up to half the shorter gap, and
+the two inward normals meet at its midpoint.
 \end{proof}
 
-% ----------------------------------------------------------------------
-\subsection{Dynamics with $\kappa$ and optional mixing}
-\label{subsec:dynamics-kappa}
+Even the full list of individual curvature jets misses this collision.
+For a uniform reach hypothesis one must fix the lower bound before varying the wall. A bound $b\ge\rho(\kappa)>0$ also fails by homothety, and the example
+rules out its dimensionally corrected version $b/R\ge\rho(\kappa)$.
+The example does not belong to a common class with prescribed positive
+lower reach as $\varepsilon\downarrow0$.
 
-\begin{hypothesis}[Mixing with $\kappa$–quantified rate]
-\label{hyp:mixing-kappa}
-Assume the reflecting flow on $S^*_{\reg}$ (Chapter~0, (DYN)) satisfies exponential mixing
+\paragraph{Why the definition of reach matters.}
+For just $y=0$ the nearest point is unique everywhere, including
+$y=1/2$, where two normal paths from the same foot meet. Thus
+$\reach_M=+\infty$ and $b=1/2$. On a rectangular flat torus of periods
+$L,h$ with $L^2+h^2=4$, the same wall has $b=h/2$, $R=1$ and
+$\kappa=1+L$. Sending $h$ to zero disproves even uniform control from
+$(d,K,r_0,R,\|\mathrm{Rm}\|_\infty)$ with metric reach at least $r_0$.
+With a boundary, a circle parallel to the ends of a flat product
+cylinder can approach an end with unique projection everywhere.
+At a transverse oblique contact, a straight chord in a Euclidean disk
+has unique projection by convexity, yet one normal at an endpoint
+immediately exits the disk. There is then no full two-sided interior
+collar. Edge results require separate truncated charts, angle, separation
+and regularity estimates. The full-collar assertions below apply to
+closed interior walls only.
+
+\section{A sharp replacement for K6}\label{sec:kappa-axioms-proofs}
+Work in a smooth complete ambient manifold containing a neighbourhood
+of $M$ (or take $M$ closed). Let $D$ be the distance to $\partial M$,
+$f$ the first positive singular length of the normal exponential in
+either direction and $\ell$ the infimum of lengths of nonconstant
+unit-speed geodesic segments normal to the wall at both ends. These
+segments need not minimize between their ends. Include loops and
+segments within a single component. Compute $f,\ell$ in the extension.
+Empty infima equal $+\infty$.
+
+\begin{theorem}[Normal thickness]\label{thm:ch4-thickness}
+For a compact embedded $C^2$ interior wall,
 \[
-|\Corr_t(F,G)|\ \le\ C_{\mix}\,e^{-\alpha t}\,\|F\|_{C^r}\,\|G\|_{C^\eta},
+                   b=\min\{D,f,\ell/2\}.
 \]
-with $\alpha\ge c_0\,(1+\kappa(\Gamma))^{-1}$ and $C_{\mix}\le C_0\,(1+\kappa(\Gamma))$ for fixed $(r,\eta)$ and geometry on the collar.
-\end{hypothesis}
-
-\begin{proposition}[Mixing improves the spectral remainder]
-\label{prop:mixing-improves}
-Under Hypothesis~\ref{hyp:mixing-kappa}, there exist $c,c'>0$ (depending on $d,R,r_0,\|{\rm Rm}_g\|_{C^m}$) such that
+If $\Gamma=\bigsqcup_i\Gamma_i$ and $b_i$ uses the same ambient
+space, then
 \[
-\Big|\Tr(e^{-\tau L_\Gamma})-a_0\tau^{-d/2}-(a_{1/2}+a_\Gamma)\tau^{-(d-1)/2}\Big|
-\ \le\ C(1+\kappa(\Gamma))\,e^{-\,c/\tau},
+ b=\min\left\{\min_i b_i,\ \tfrac12\min_{i\ne j}
+                         \dist_M(\Gamma_i,\Gamma_j)\right\}.
 \]
-for $\tau\in(0,\tau_0]$ with $\tau_0=c'/(1+\kappa(\Gamma))$.
-Consequently,
-\[
-N(\lambda)=\cdots+O\!\big((1+\kappa(\Gamma))\,e^{-\,c\sqrt{\lambda}}\big)\qquad(\lambda\to\infty).
-\]
-\end{proposition}
-
-\begin{proof}[Idea]
-Combine the oscillatory–integral control of the wave trace against a Paley–Wiener test with decay of correlations along the reflecting flow; the number of reflections in time $t$ is bounded on average by $C(1+\kappa(\Gamma))\,t$ (packing bound), while mixing yields exponential damping of return amplitudes. A standard Laplace–type estimate transfers $e^{-\alpha t}$ to $e^{-c/\tau}$ in the heat scale.
-\end{proof}
-
-\begin{remark}[Non-use in the universal law]
-The mixing hypothesis is \emph{not} needed for the universal coefficient $a_\Gamma$; it only refines the remainder. We keep it optional to emphasize that Chapter~3’s main theorem is purely local and geometric.
-\end{remark}
-
-% ----------------------------------------------------------------------
-\subsection{Inverse spectral corollaries}
-\label{subsec:inverse-kappa}
-
-\begin{theorem}[Complexity is spectrally upper–detectable]
-\label{thm:inverse-upper}
-Let $(M,g)$ and the collar bounds be fixed. Suppose $N(\lambda)$ is known with an error bound
-\[
-\Big|N(\lambda)-c_d \vol_d(M)\lambda^{d/2}+c_{d-1}(\vol_{d-1}(\partial M)+\vol_{d-1}(\Gamma))\lambda^{(d-1)/2}\Big|
-\ \le\ C_*\ \lambda^{(d-2)/2},
-\]
-for all large $\lambda$. Then $\kappa(\Gamma)\ \le\ C\ C_*$, with $C$ depending only on $(d,R,r_0,\|{\rm Rm}_g\|_{C^0})$.
 \end{theorem}
-
 \begin{proof}
-This is the contrapositive of Corollary~\ref{cor:weyl-kappa} with constants tracked: the remainder constant is bounded above by $C(1+\kappa(\Gamma))$.
+First work in the complete extension. The first singular length
+bounds the regular radius above. The midpoint of any double normal
+has two preimages. They are distinct by uniqueness for the geodesic
+equation, since their terminal velocities are opposite.
+
+Conversely suppose the first loss of the collar is at a finite
+radius $a<f$. Take colliding pairs in radii decreasing to $a$.
+Compactness of bounded closed normal bundles gives limiting preimages
+with maximum length $a$. They remain distinct by local invertibility.
+Near the common image there are two disjoint inverse branches.
+If one length is smaller, move the image slightly backwards along
+the longer normal. Both lengths become smaller than $a$, a contradiction.
+For equal positive lengths the gradients of the branch lengths are
+the two terminal unit velocities by the first variation formula.
+Unless opposite, their negative sum decreases both lengths.
+Thus the two normals concatenate smoothly to a double normal of
+length $2a$. This proves the formula in the extension.
+
+The first possible exit has length $D$, attained by a shortest path
+from the wall to the boundary, initially normal by first variation.
+Lengths below $D$ are unaffected by the extension. For different
+components any collision gives a connecting path of length at most
+twice the larger radius. Conversely, if half the shortest intercomponent
+distance is below all $b_i$, a minimizing path stays inside (a path
+touching the boundary has length at least $2D$). It is normal at both
+ends. Its midpoint gives equality.
 \end{proof}
 
-\begin{corollary}[Spectral indistinguishability within a class]
-\label{cor:indistinguishability}
-Fix $K\ge 1$. For any two $\Gamma_1,\Gamma_2$ with $\kappa(\Gamma_j)\le K$ and the same $\vol_{d-1}(\Gamma_j)$,
+\begin{definition}[K6$'$ and minimal information]\label{def:complexity-class}
+Put $\beta=b/R$, $B=R/b$. The augmented data $(\kappa,B)$ with
+$B\le B_0$ give an open collar of every radius $\theta R/B_0$,
+$0<\theta<1$. Equivalently use $\max(\kappa,B)$ for simultaneous
+upper bounds. The maximum need not be additive.
+\end{definition}
+
+Here is the precise minimality statement. A statistic $T$ within
+a fixed cost class determines the answers to \emph{every} rational
+test $q<\beta$, $q>0$, exactly if $\beta$ factors through $T$.
+Indeed $\beta$ is the supremum of the accepted rationals. Conversely
+knowing $\beta$ decides every test. Thus $\beta$ gives the coarsest
+partition for that task, with the cost retained if requested.
+For just one threshold its indicator suffices. For a positive
+nonincreasing uniform lower bound in a real budget $T$ the exact
+criterion is
 \[
-N_{\Gamma_1}(\lambda)-N_{\Gamma_2}(\lambda)\ =\ O_K\!\big(\lambda^{(d-2)/2}\big).
+       \inf_{T\le t}\beta>0\quad\text{on every nonempty finite sublevel}.
 \]
-Hence recovering the fine geometry of $\Gamma$ from $\Spec(L_\Gamma)$ requires resolution beyond the Weyl remainder scale unless $K$ is very small.
-\end{corollary}
+Necessity is immediate and half this infimum gives a safe radius
+in units of $R$. These assertions do not single out a unique scalar
+encoding or recover a wall from the radius. The thickness formula
+supplies independent geometric tests for the radius.
 
-% ----------------------------------------------------------------------
-\section{Audit Block (Part 4/6, SA–harmonized)}
-\label{sec:audit-part4}
+\paragraph{Local collapse at bounded cost.}
+In a flat unit torus take a smooth bump graph
+$u_\delta(x)=\delta^{3/2}\phi((x-x_0)/\delta)$,
+$\phi\in C_c^\infty((-1,1))$, $\phi'(0)=0$, $\phi''(0)\ne0$.
+Its slope is $O(\sqrt\delta)$, and
+$\int k^2\,ds=\int |u''|^2(1+u'^2)^{-5/2}\,dx=O(1)$,
+where $k$ is signed curvature. Yet $\|k\|_\infty\gtrsim\delta^{-1/2}$
+and the first focal length is $1/\|k\|_\infty$. This defeats the
+proposed local $L^2$ to supremum estimate on a fixed patch, even
+with one component. Conversely, two flat circles defeat any purely
+focal test. In dimension $d$ a small round wall of radius $r$ in
+a fixed flat chart costs
+$1+|S^n|(r/R)^n+n^2|S^n|(r/R)^{n-2}$.
+This cost remains bounded for $d\ge3$.
 
-\begin{itemize}
-\item \textbf{SA alignment.} All constructions use positive reach (SA.4) to obtain a uniform tube; constants depend only on collar curvature bounds and $\kappa(\Gamma)$.
-\item \textbf{Quantitative remainder.} Theorem~\ref{thm:heat-remainder-kappa} makes explicit the $(1+\kappa)$ weight in the $O(\tau^{-(d-2)/2})$ term.
-\item \textbf{Weyl law.} Corollary~\ref{cor:weyl-kappa} transfers the same weight to the counting function via Tauberian theory.
-\item \textbf{Stability.} Perturbation of $\Gamma$ within $C^2$ and fixed reach implies Lipschitz control of the remainder (Proposition~\ref{prop:stability-remainder}); reach collapse forces $\kappa\to\infty$ (Proposition~\ref{prop:reach-collapse}).
-\item \textbf{Dynamics (optional).} Hypothesis~\ref{hyp:mixing-kappa} converts polynomial remainders to stretched–exponential/ exponential remainders with explicit $\kappa$–dependence (Proposition~\ref{prop:mixing-improves}).
-\item \textbf{Inverse spectral bridge.} The remainder constant bounds $\kappa(\Gamma)$ from above (Theorem~\ref{thm:inverse-upper}); indistinguishability occurs within fixed complexity classes (Corollary~\ref{cor:indistinguishability}).
-\end{itemize}
+\section{K7 at a specified order}\label{sec:variants}
 
-\bigskip
+Use the metric $R^{-2}g$ in this section and put $t=s/R$. All norms
+and curvatures here refer to this rescaling. The normal collar now
+has radius $\beta$. Assume $\beta\ge b_0>0$ and $|\sec|\le\Lambda$
+in the collar of radius $b_0$. The induced metric is $h$ and the
+tangential metric at level $t$ is $h_t$. Write
+$J=\sqrt{\det h_t/\det h}$.
 
-% ======================================================================
-% End PART 4/6 of Chapter 4 (harmonized with Chapter 0)
-% ======================================================================
-% ======================================================================
-% CHAPTER 4 — COMPLEXITY (PART 5/6, harmonized with Chapter 0)
-% Extended examples, counterexamples, comparisons, robustness
-% ======================================================================
-
-\section{Extended Examples of $\kappa(\Gamma)$}
-\label{sec:examples-complexity}
-
-We present explicit model geometries to illustrate the scaling and interpretation of $\kappa(\Gamma)$.
-
-% ----------------------------------------------------------------------
-\subsection{Flat slab with internal wall}
-\label{subsec:flat-slab}
-Let $M=[0,1]^{d-1}\times(0,h)$ with flat metric, $\Gamma=\{x_d=h/2\}$.
-\begin{itemize}
-\item $N_{\mathrm{conn}}(\Gamma)=1$.
-\item $\vol_{d-1}(\Gamma)=1^{d-1}=1$ (up to the side length convention).
-\item Mean curvature $H=0$, so curvature term vanishes.
-\end{itemize}
-With $R=h$, we get
+\begin{lemma}[Zeroth order without an extra curvature budget]
+\label{lem:ch4-index}\label{lem:tube-radius-control}
+With $a=b_0/2$ one has
+$\|S\|_{\rm op}\le A:=a^{-1}+\Lambda a/3$.
+\end{lemma}
+\begin{proof}
+A normal segment of length $a$ minimizes from $\Gamma$: a shorter
+minimizer in the extension would be normal and violate injectivity.
+Both segments stay inside the clearance radius. In the second variation
+with initial point free on $\Gamma$ and final point fixed use the
+parallel translate of a unit tangent $X$ multiplied by $1-u/a$.
+Nonnegativity of the index form gives
 \[
-\kappa(\Gamma)\ =\ 1+\frac{1}{h^{\,d-1}}.
+ 0\le\int_0^a\big(|V'|^2-
+    \langle {\rm Rm}(V,\dot\gamma)\dot\gamma,V\rangle\big)\,du
+        -\langle SX,X\rangle
+ \le a^{-1}+\Lambda a/3-\langle SX,X\rangle .
 \]
+Reverse the normal for the opposite inequality.
+\end{proof}
 
-% ----------------------------------------------------------------------
-\subsection{Equatorial wall in the sphere}
-\label{subsec:equator}
-Take $M=S^d$ of radius $R$ with round metric, $\Gamma=S^{d-1}$ the equator.
-\begin{itemize}
-\item $N_{\mathrm{conn}}=1$.
-\item $\vol_{d-1}(\Gamma)=\omega_{d-1}R^{d-1}$.
-\item $H=0$ since $\Gamma$ is totally geodesic.
-\end{itemize}
-Hence
+\begin{theorem}[K7$'_m$]\label{thm:ch4-fermi}
+In parallel transport back to the initial tangent space, let
+$\mathcal R_t$ denote the normal curvature endomorphism along the
+normal geodesic. For $m\ge0$ assume that $S$ and $\mathcal R_t$
+have continuous tangential covariant derivatives through order $m$
+bounded by $A_m$ and $L_m$, uniformly for $|t|\le a$. Use the
+connection of $h$ on the fixed tangent bundle. At order zero the
+preceding hypotheses suffice. On
 \[
-\kappa(\Gamma)\ =\ 1+\frac{\omega_{d-1}R^{d-1}}{(\pi R)^{d-1}}\ =\ 1+(\pi)^{-(d-1)}\omega_{d-1}.
+ |t|\le c=\min\{a,1/[8(1+A+\sqrt{\Lambda})]\}
 \]
-
-% ----------------------------------------------------------------------
-\subsection{Round sphere embedded in $\R^d$}
-\label{subsec:round-sphere}
-For $\Gamma=S^{d-1}(r)$ embedded in $\R^d$ with ambient diameter $R$,
-\begin{align*}
-N_{\mathrm{conn}}&=1,\\
-\vol_{d-1}(\Gamma)&=c_{d-1}\,r^{d-1},\\
-|H|&=(d-1)/r,\quad \int_\Gamma |H|^2 = (d-1)^2 c_{d-1}\, r^{d-3}.
-\end{align*}
-Thus
+there is a constant depending only on $n,m,b_0,\Lambda,A_m,L_m$ with
 \[
-\kappa(\Gamma)\ =\ 1+\frac{c_{d-1}r^{d-1}}{R^{d-1}}+R^{3-d}(d-1)^2c_{d-1}r^{d-3}.
+ \|h_t-h+2t\II\|_{C_y^m}+
+       \|J-1+tH\|_{C_y^m}\le C_m t^2,\qquad
+ 2^{-n}\le J\le (3/2)^n.
 \]
+Here $C_y^m$ takes only tangential derivatives at fixed $t$.
+\end{theorem}
+\begin{proof}
+The differential in the tangential directions, in the same parallel
+trivialization, solves the Jacobi equation in integral form
+\[
+ P(t)=I-tS-\int_0^t(t-u)\mathcal R_u P(u)\,du,\qquad
+ h_t(X,Y)=h(P(t)X,P(t)Y).
+\]
+For $|t|\le c$ its supremum norm $p$ satisfies
+$p\le1+cA+c^2\Lambda p/2$, whence $p\le2$ and
+$\|P-I\|\le cA+c^2\Lambda<1/2$. Thus $J=\det P>0$ with
+the stated bounds. Apply successive covariant derivatives under the
+integral. At order $j$ the term with $\nabla^jP$ on the right has
+supremum coefficient at most $c^2\Lambda/2<1$. All other integrands
+are bounded by the product rule and the previous orders.
+Equivalently, differentiability follows by differentiating the
+convergent Volterra iteration in local frames. Hence
+$\|P-I+tS\|_{C_y^m}\le C t^2$. Expand $P^*P$ and the determinant.
+The signs of both linear terms follow from the same choice of $S$.
+\end{proof}
 
-% ----------------------------------------------------------------------
-\subsection{Oscillatory graph}
+With length units restored the right side is $C_m(s/R)^2$ for the
+normalized tensors. Differentiating a quadratic remainder once in
+$t$ gives order $|t|$ and twice gives order one, by the integral
+equation. A full $C^m_{y,t}$ estimate with an unchanged factor $t^2$
+already fails on a round circle. Higher normal derivatives require
+the corresponding derivatives of $\mathcal R$.
+A practical sufficient chart hypothesis for the tangential inputs
+is bounded $C^{m+2}$ wall parametrizations of full rank with uniformly
+bounded inverse metric and bounded ambient $C^{m+2}$ metric and inverse
+in charts containing the normal segments. Indeed the normal and $S$
+use the first and second wall derivatives, and differentiating the
+geodesic and parallel transport equations through order $m$ bounds
+the pulled-back curvature derivatives by the chain rule and Gronwall's
+inequality. A general $C^2$ wall gives no such higher jets.
+
+\subsection{An exact regularity test in a flat ambient space}
 \label{subsec:oscillatory}
-Let $\Gamma=\{(x,\varepsilon\sin(x/\varepsilon)):x\in[0,1]\}\subset \R^2$.
-Then:
-\begin{align*}
-\vol_1(\Gamma)&\sim 1/\varepsilon,\\
-|H|&\sim 1/\varepsilon\ \text{at oscillations},\\
-\int_\Gamma |H|^2 &\sim 1/\varepsilon^3.
-\end{align*}
-Thus $\kappa(\Gamma)\sim \varepsilon^{-3}\to \infty$ as $\varepsilon\to 0$,
-capturing the degeneration of reach.
-
-% ----------------------------------------------------------------------
-\section{Counterexamples and Pathologies}
-\label{sec:counterexamples}
-
-\subsection{Vanishing reach}
-If $\Gamma=\{(x,y):y=\varepsilon\sin(1/x),\ x\in(0,\varepsilon)\}$ in $\R^2$, then $\reach_M(\Gamma)=0$ at $x=0$, so $\kappa(\Gamma)=\infty$. Tubular coordinates collapse, hence Chapter~2’s parametrix fails.
-
-\subsection{Fractal hypersurfaces}
-For $\Gamma$ nowhere $C^2$ (e.g.\ Koch snowflake $\times\R^{d-2}$), $\kappa(\Gamma)$ is undefined. Universal heat coefficients beyond the volume terms are not available.
-
-\subsection{Disconnected families}
-If $\Gamma=\bigsqcup_{j=1}^N \Gamma_j$, then
+In a flat collar $P=I-tS$ exactly. For the \emph{quadratic metric
+remainder alone}, the least required norm bound is exactly
+$\|S^2\|_{C_y^m}$ using the identification by $h$. The Jacobian
+remainder is
+$\sum_{j=2}^n(-t)^j e_j(S)$, with $e_j$ the elementary symmetric
+functions of the principal curvatures. Bounds on its coefficients
+are equivalent to the uniform divided-remainder bound on a fixed
+interval: evaluate at $n-1$ distinct positive levels and invert the
+Vandermonde matrix ($n=1$ has zero remainder). For the \emph{full}
+metric family the identity
 \[
-\kappa(\Gamma)\ =\ \sum_{j=1}^N \Big(1+\tfrac{\vol_{d-1}(\Gamma_j)}{R^{d-1}}+R^{3-d}\!\int_{\Gamma_j}|H|^2\Big).
+                 \II=(h_{-t}-h_t)/(4t)
 \]
-Thus fragmentation increases $\kappa$ linearly in $N$.
+recovers all its tangential jets at any fixed $0<t<c$.
+Thus the jet budget for the full family is necessary as well as
+sufficient in the flat case with a fixed collar. No such minimality
+is asserted for the individual curved inputs.
 
-% ----------------------------------------------------------------------
-\section{Comparisons with Other Invariants}
-\label{sec:comparisons}
+\begin{proposition}[Separating successive orders]\label{prop:ch4-jets}
+For each integer $m\ge1$ there exist smooth connected walls on the
+unit flat two-torus with uniformly positive $b$, bounded cost and
+bounded curvature jets through order $m-1$, for which the order $m$
+metric remainder divided by $t^2$ is unbounded.
+\end{proposition}
+\begin{proof}
+Return temporarily to unit periods. On a small arc take a smooth
+periodic graph $v$ whose curvature is bounded away from zero on
+a closed subarc of positive length. Add
+$u_N-v=\eta N^{-(m+1)}\sin(2\pi N x)$ with fixed small $\eta>0$.
+Choose $v,\eta$ so $|u_N|<1/16$, $|u_N'|<1/4$ and
+$|u_N''|\le L$ uniformly. This bounds the cost.
+For a collision of lifted normals of lengths below
+$r<\min(1/8,1/[4(1+L)])$, vertical integer translates must agree.
+After horizontal translation both feet lie within $r$ of the same
+horizontal coordinate $X$. They are stationary points of
+$F(x)=(x-X)^2+(u_N(x)-Y)^2$. Between them
+$|u_N-Y|\le r+2r/4$, hence
+$F''/2=1+(u_N')^2+(u_N-Y)u_N''>0$.
+Distinct feet are impossible and $rL<1$ excludes focal points.
 
-\subsection{Euler characteristic}
-$\chi(\Gamma)$ is topological; $\kappa(\Gamma)$ is analytic–geometric. Both are additive under disjoint unions, but only $\kappa$ captures curvature and scaling.
+Write $k=u_N''(1+(u_N')^2)^{-3/2}$ and
+$D=(1+(u_N')^2)^{-1/2}\partial_x$. All $D^j k$, $j<m$, are bounded.
+In $D^m(k^2)$ the leading term is
+$2k(1+(u_N')^2)^{-(m+3)/2}u_N^{(m+2)}$, with bounded remainder.
+Choose $\eta$ small enough to retain $|k|\ge k_*>0$ on the subarc.
+There the supremum grows at least linearly in $N$. In arclength
+the metric remainder is precisely $s^2 k^2$. Rescaling by the fixed
+diameter changes none of the conclusions.
+\end{proof}
 
-\subsection{Willmore energy}
-Willmore functional $W(\Gamma)=\int |H|^2$.  
-$\kappa(\Gamma)$ contains a scaled version of $W(\Gamma)$ plus additive constants, making it dimensionless and adapted to spectral asymptotics.
+\paragraph{An independent Jacobian test.}
+The curve example has exactly linear $J$. In a flat three-torus
+take a small round sphere of radius $r$ and perturb its radial
+function on an equatorial band by $\eta N^{-2}\chi(\theta)\sin(N\varphi)$
+in colatitude and longitude. Use a smooth cutoff equal to one near
+the equator and zero near both poles. These are uniformly $C^2$-close
+to the sphere for small $\eta$. The normal maps on the closed collar
+$|s|\le r/4$ are uniformly $C^1$-close to the embedded spherical
+collar and remain embeddings by openness on compact domains.
+At the equator, writing $w=r+\eta N^{-2}\sin(N\varphi)$, the two
+principal directions are orthogonal and the Gaussian curvature is
+\[
+ K=\frac{w^2+2(w')^2-ww''}{(w^2+(w')^2)^2}.
+\]
+Indeed the first fundamental entries are $w^2,w^2+(w')^2$ and the
+second, up to common sign, are $w^2/\sqrt{w^2+(w')^2}$ and
+$(w^2+2(w')^2-ww'')/\sqrt{w^2+(w')^2}$. At $\varphi=0$ the
+derivative of $K$ is $\eta N/r^3+O(N^{-1})$. The remainder $s^2K$
+therefore fails the order-one estimate even with a fixed collar.
 
-\subsection{Gromov width}
-Symplectic Gromov width measures embedding size. No direct relation exists, but both are scale–invariant geometric complexity indicators.
+\subsection{What the collar actually supplies}\label{prop:uniform-atlas}
+If intrinsic balls of radius $u/2$ have area at least $v(u/2)^n$
+and controlled charts exist on balls of radius $u$, a maximal
+$u$-separated set covers by those charts. Disjoint half-balls give
+$N\le 2^n\kappa(R/u)^n/v$. The lower volume and chart assumptions
+cannot simply be discarded. For example, shrinking a tangential
+period of a flat product preserves the normal radius and destroys
+a uniform intrinsic injectivity bound.
 
-% ----------------------------------------------------------------------
-\section{Robustness of $\kappa(\Gamma)$}
-\label{sec:robustness}
+\begin{lemma}[Trace and Poincaré]\label{lem:poincare-kappa}
+For $0<e\le cR$ in physical lengths, on the normal tube $U_e$,
+\[
+ \|\gamma_\Gamma u\|_2^2\le C_n(e^{-1}\|u\|_2^2+
+ e\|\nabla u\|_2^2),\qquad
+ \|u\|_2^2\le C_n e^2\|\nabla u\|_2^2
+ \quad\text{if }\gamma_\Gamma u=0
+\]
+where the zero-trace condition applies only to the second inequality.
+\end{lemma}
+\begin{proof}
+On each normal ray use
+$|u(0)|^2\le2|u(s)|^2+2e\int_0^e|u'|^2$
+and average in $s$. With zero trace use
+$|u(s)|^2\le s\int_0^s|u'|^2$. Integrate over the normal bundle
+using the bounds for $J$ and density in $H^1$. The two rays may
+be interchanged on chart overlaps.
+\end{proof}
 
-\subsection{Perturbation stability}
-If $\Gamma_\epsilon\to \Gamma$ in $C^2$, then $\kappa(\Gamma_\epsilon)\to \kappa(\Gamma)$. Hence $\kappa$ is robust under small smooth deformations.
+\section{Spectral consequences and the resolving scale}
+\label{sec:spectral-complexity}
+Let $L_\Gamma$ be the nonnegative Friedrichs Laplacian of
+$\int|\nabla u|^2$ on $H^1(M)$ with zero traces on the exterior
+boundary and the wall. Set $Z_\Gamma(\tau)=\Tr e^{-\tau L_\Gamma}$.
+Here $\tau$ has dimension length squared.
 
-\subsection{Scaling invariance}
-Under $g\mapsto \lambda^2 g$, all terms of $\kappa$ remain invariant. So $\kappa$ is homothety–invariant.
+\subsection{Counting faces}\label{subsec:heat-remainder-kappa}
+For fixed smooth compact geometry with smooth disjoint exterior
+boundary and closed smooth interior wall, cut along $\Gamma$. Zero
+traces allow gluing by zero jump and restriction in $H^1$, so the
+form is exactly the Dirichlet form of the cut manifold. Its new
+boundary is the unit normal double cover of $\Gamma$, even when
+the complement is connected. The classical smooth Dirichlet heat
+expansion therefore gives
+\begin{equation}\label{eq:ch4-heat}
+ Z_\Gamma(\tau)=\frac{|M|}{(4\pi\tau)^{d/2}}
+ -\frac{|\partial M|+2|\Gamma|}{4(4\pi\tau)^{n/2}}
+ +O_{M,g,\Gamma}(\tau^{-(d-2)/2}).
+\end{equation}
+The normalization can also be read directly on one half-space.
+After subtracting the free diagonal the integral per face is
+\[
+ -(4\pi\tau)^{-d/2}\int_0^\infty e^{-s^2/\tau}\,ds
+             =-\tfrac14(4\pi\tau)^{-n/2}.
+\]
+Integrating $1-e^{-s^2/\tau}$ over the half-line diverges.
+The coefficient per unit interior area is twice the face coefficient.
+A fixed multiple of $\sqrt\tau$ as integration cutoff omits a fixed
+fraction of this Gaussian. Formula~\eqref{eq:ch4-heat} uses a classical
+smooth heat theorem. The preceding collar estimates alone do not prove
+its uniform version or extend it to edge strata.
 
-\subsection{Choice of global scale}
-Replacing $R=\mathrm{diam}_g(M)$ by $\vol_d(M)^{1/d}$ changes constants but not the theory; both are valid homothety–invariant global scales.
+\subsection{Exact interaction of parallel walls}\label{subsec:disconnected}
+Take $p\ge2$ horizontal unit circles on the square unit torus, in
+cyclic order, with successive gaps $w_1,\ldots,w_p>0$ summing to one.
+Then $\kappa=p(1+\sqrt2)$ and $2b=h:=\min_i w_i$. Define
+\[
+ Q(x)=\sum_{j\ge1} e^{-j^2 x^2},\qquad
+ T(\tau)=\sum_{k\in\mathbb Z}e^{-4\pi^2 k^2\tau},\qquad
+ G(x)=\frac{x^2}{2\pi}Q(x).
+\]
+Let $E=Z_\Gamma-(4\pi\tau)^{-1}+p/(2\sqrt{4\pi\tau})$,
+the remainder with both faces counted.
 
-% ----------------------------------------------------------------------
-\section{Audit Block (Part 5/6, SA–harmonized)}
-\label{sec:audit-part5}
+\begin{theorem}[Interaction formula and sharp worst-case growth]
+\label{thm:ch4-gaps}
+For $0<\tau\le1$,
+\begin{align}
+ Z_\Gamma&=T(\tau)\sum_{i=1}^p
+ \left(\frac{w_i}{\sqrt{4\pi\tau}}-\frac12+
+          \frac{2w_i}{\sqrt{4\pi\tau}}Q(w_i/\sqrt\tau)\right),
+       \label{eq:ch4-product}\\
+ E&=\sum_{i=1}^p\frac{G(w_i/\sqrt\tau)}{w_i}
+              +O(\tau^{-1}e^{-1/(4\tau)}). \label{eq:ch4-interact}
+\end{align}
+The error in the second line is uniform in the gaps and in $p$.
+For fixed $p$ and any fixed $0<\tau_0\le1$, put
+$C_p(h)=\sup_{\min w_i=h,\ 0<\tau\le\tau_0}|E|$.
+Then
+\[
+ \boxed{\displaystyle\lim_{h\downarrow0} h C_p(h)
+                   =(p-1)\max_{x>0}G(x).}
+\]
+\end{theorem}
+\begin{proof}
+The cut domain is a union of cylinders with eigenvalues
+$4\pi^2 k^2+\pi^2 j^2/w_i^2$, $k\in\mathbb Z$, $j\ge1$.
+Poisson summation in $j$ gives the bracket in
+\eqref{eq:ch4-product}. It is positive and bounded by
+$w_i/\sqrt{4\pi\tau}$ by integral comparison in the original series.
+Poisson summation in $k$ gives
+$T=(4\pi\tau)^{-1/2}(1+2Q(1/(2\sqrt\tau)))$.
+The sum of the brackets is at most $(4\pi\tau)^{-1/2}$.
+This proves the uniform error and \eqref{eq:ch4-interact}.
 
+Integral comparison gives $Q(x)\le\sqrt\pi/(2x)$.
+For $x\ge1$, $Q(x)\le e^{-x^2}/(1-e^{-3x^2})$.
+Thus $G$ is continuous, positive and tends to zero at both ends.
+Let $x_*$ maximize it. At least one gap is at least $1/p$,
+so its term is bounded by $pG(x_*)$. Each of the others is bounded
+by $G(x_*)/h$, and the error is bounded. Conversely take $p-1$
+gaps equal to $h$, the remaining gap $1-(p-1)h$, and
+$\tau=h^2/x_*^2$. This attains the leading bound.
+\end{proof}
+
+\paragraph{A stronger statement for one moving configuration.}
+For fixed $p$, if $h\downarrow0$ and $w_i/h\to a_i\in[1,\infty]$
+along a sequence, then
+\[
+ \lim h\sup_{0<\tau\le\tau_0}|E|=
+   \sup_{x>0}\sum_{a_i<\infty}a_i^{-1}G(a_i x).
+\]
+Indeed substitute $x=h/\sqrt\tau$. Infinite ratios contribute
+uniformly $o(1)$ by boundedness. For finite ratios the dilations
+converge uniformly by continuity and vanishing at both ends.
+The omitted interval $0<x<h/\sqrt{\tau_0}$ shrinks to zero.
+Thus several small gaps must be tested at a \emph{common} time.
+
+For $p=2$, $w=(\varepsilon,1-\varepsilon)$ and
+$\tau=\varepsilon^2$, the exact limit is
+$\varepsilon E\to Q(1)/(2\pi)>0$. For each fixed pair of walls
+the error is exponentially small up to powers of time. In contrast,
+on the moving scale $\varepsilon/\sqrt\tau\to x\in(0,\infty)$
+one has $\sqrt\tau E\to xQ(x)/(2\pi)$.
+If the ratio tends to zero the limit is $1/(4\sqrt\pi)$
+by the Riemann sum for $xQ(x)$. In that regime the leading deficit
+is that of a single cut. The collapsing pair invalidates a uniform
+cost-only bound. A bound allowed to depend on a shrinking $r_0$
+is a different assertion.
+
+\paragraph{Even fixed normal thickness does not control the bulk.}
+Take periods $\delta,L_\delta=\sqrt{4-\delta^2}$ and a single
+horizontal wall of length $\delta$. Then $R=1$, $b=L_\delta/2$,
+$\kappa=1+\delta$ and the ambient curvature vanishes.
+At $\tau=\delta^2$ the horizontal trace equals $T(1)$, and the
+interval trace equals $L_\delta/(\delta\sqrt{4\pi})-1/2+o(1)$.
+Subtracting both leading terms of~\eqref{eq:ch4-heat} leaves
+\[
+ \big(T(1)-(4\pi)^{-1/2}\big)
+       \left(\frac{L_\delta}{\delta\sqrt{4\pi}}-\frac12\right)+o(1)
+       \longrightarrow+\infty .
+\]
+Here $T(1)\ge1$. This refutes the old uniform heat estimate even
+with fixed lower normal radius and corrected face count on variable
+ambient manifolds. Tangential collapse survives all wall jet tests.
+
+\subsection{Which geometric information returns from the trace?}
+\label{sec:inverse-quantitative}
+\begin{proposition}[Exact data on the unit torus]\label{prop:ch4-return}
+The full heat trace in the parallel class determines exactly the
+unordered multiset of gaps. It does not in general determine cyclic
+order, even modulo reversal and rotation.
+\end{proposition}
+\begin{proof}
+First recover $p$ from the second coefficient at fixed geometry.
+Divide by the known $T$ and set
+\[
+ F(\tau)=\frac{\sqrt{4\pi\tau}}{2}
+ \left(\frac{Z_\Gamma}{T}-\frac{1}{\sqrt{4\pi\tau}}+\frac p2\right)
+             =\sum_i w_i Q(w_i/\sqrt\tau).
+\]
+If the smallest gap $h$ has multiplicity $k$, then
+$F\sim kh\,e^{-h^2/\tau}$ by the Gaussian tail bound. Hence
+$h^2=-\lim_{\tau\downarrow0}\tau\log F$ and
+$k=\lim_{\tau\downarrow0}e^{h^2/\tau}F/h$.
+Subtract the \emph{entire} term $khQ(h/\sqrt\tau)$ and iterate.
+This works even for commensurate gaps. Conversely the product
+formula is symmetric. The lists $(1,2,3,4)/10$ and $(1,2,4,3)/10$
+have different neighbours of the unique smallest gap and identical
+trace. An ambient isometry carrying horizontal walls to horizontal
+walls induces a circle isometry on the transverse coordinate.
+\end{proof}
+
+In particular $(1,2,3)/6$ and $(1,1,4)/6$ have equal $\kappa,b$
+and distinct traces. For fixed $p$ the multiset is the coarsest
+information for the entire trace, while its minimum suffices for the
+normal radius. With an absolute error $\sigma$ on $F$ at a single
+time, two predictions at distance at most $2\sigma$ admit a common
+observation (their midpoint). Exact recovery above is no assertion
+of stability. Lengths here are in units of the transverse period.
+
+\subsection{Sharp inversion from one heat reading}
+\label{subsec:ch4-one}
+Fix the number of walls $p\ge2$, the unit periods and a known time
+$\tau>0$. Measure $F$ as above. An absolute trace error $\delta$
+becomes $\sigma=\sqrt{4\pi\tau}\,\delta/(2T(\tau))$ when the calibration
+is exact. No small-time approximation is used here.
+
+\begin{theorem}[Exact feasible interval]\label{thm:ch4-one}
+Write $A(w)=wQ(w/\sqrt\tau)$. For $0<h\le1/p$ put
+\begin{align*}
+ L(h)&=A(h)+(p-1)A((1-h)/(p-1)),\\
+ U(h)&=(p-1)A(h)+A(1-(p-1)h).
+\end{align*}
+For one observation $z$ of $F$ with $|z-F|\le\sigma$, the exact
+set of possible minimum gaps is
+\[
+ I(z)=\{0<h\le1/p:\ L(h)\le z+\sigma,\quad U(h)\ge z-\sigma\}.
+\]
+It is an interval, possibly empty. For nonempty $I(z)$, under
+absolute loss the conditional minimax estimate of $b$ and its
+worst-case error are, respectively,
+\[
+ \widehat b=(\inf I+\sup I)/4,\qquad
+ \mathcal E=(\sup I-\inf I)/4.
+\]
+For $p=2$ one exact reading determines $b$. For every $p\ge3$
+there exist distinct radii giving the same exact reading.
+\end{theorem}
+\begin{proof}
+First $A$ is strictly convex. In $x=w/\sqrt\tau$ use the two
+representations from Poisson summation
+\[
+ xQ(x)=\sum_{j\ge1}x e^{-j^2x^2}
+       =\sqrt\pi/2-x/2+\sqrt\pi\sum_{j\ge1}e^{-\pi^2j^2/x^2}.
+\]
+All derivatives used below converge locally uniformly on $x>0$.
+For $x^2\ge3/2$ each second derivative in the first series is
+$2j^2x(2j^2x^2-3)e^{-j^2x^2}$, nonnegative and positive for $j>1$.
+For $x^2\le3/2$ use the second series. With $a=\pi^2j^2$ the second
+derivative of its exponential is
+$2a x^{-6}(2a-3x^2)e^{-a/x^2}>0$.
+
+Fix one gap at $h$. The other $p-1$ gaps belong to a compact simplex
+with lower bounds $h$ and sum $1-h$. Jensen's inequality gives $L$
+at equal remaining gaps. Convexity gives the maximum at a vertex,
+where all but one gap equal $h$, yielding $U$. Every intermediate
+value is attained along the segment between these configurations.
+Every such list is realized by placing the cuts at consecutive
+partial sums on the transverse circle. This proves both directions,
+including attainability under bounded noise.
+
+Both envelopes are strictly decreasing for $h<1/p$ by strict
+increase of $A'$ and differentiation. Their inequalities therefore
+give an interval. Its image under division by two has the displayed
+midpoint and half-diameter. No estimate can beat the half-diameter
+by the triangle inequality, using approximating endpoints if needed.
+For two walls the envelopes coincide. For $p\ge3$ they differ
+strictly at any interior $h$, so by continuity a value strictly
+between them is shared by nearby distinct minimum gaps.
+\end{proof}
+
+\paragraph{Resolution near equal spacing.}
+Put $r=1/p$, $h=r-u$. Taylor expansion as $u\downarrow0$ gives
+\[
+ L(h)-pA(r)\sim\frac{p}{2(p-1)}A''(r)u^2,\qquad
+ U(h)-pA(r)\sim\frac{p(p-1)}{2}A''(r)u^2.
+\]
+The linear terms cancel because total length is conserved.
+At $z=pA(r)$ the radius uncertainty is consequently of order
+$\sqrt{\sigma}$ as $\sigma\downarrow0$ for fixed $p,\tau$.
+Even exact identifiability for two walls gives no Lipschitz inverse
+at equality.
+
+\section{Limits of the spectral deductions}\label{sec:audit-ch4}
+\subsection{Counting without smoothing}\label{subsec:weyl-kappa}
+A heat remainder does not pass with the same power to the unsmoothed
+count $N(\lambda)=\#\{\lambda_j\le\lambda\}$. For example cut the
+unit round two-sphere at its equator. Both Dirichlet hemispheres have
+the odd spherical harmonics under equatorial reflection. At
+$l(l+1)$ the harmonics of degree $l$ with $l+m$ odd, $-l\le m\le l$,
+give $l$ independent modes on each hemisphere by the parity of the
+associated Legendre functions. Thus the jump is at least $2l$.
+The two one-sided limits of a continuous approximant with bounded
+error cannot differ by an unbounded jump. This disproves even a
+fixed-geometry $O(1)$ counting remainder in dimension two.
+Likewise a continuous approximant with $o(1)$ error is impossible
+at infinitely many unit jumps.
+
+For comparison the leading monotone Tauberian theorem applied to
+\eqref{eq:ch4-heat} gives
+$N(\lambda)\sim c_d |M|\lambda^{d/2}$ with
+$c_j=(4\pi)^{-j/2}/\Gamma(1+j/2)$.
+If an independent two-term law with little-oh error at second order
+holds, its second coefficient must be
+$-c_n(|\partial M|+2|\Gamma|)/4$:
+integrate $N$ against $\tau e^{-\tau\lambda}\,d\lambda$ and compare
+the resulting Gamma integrals. This implication runs from counting
+to heat. A second term for Riesz means has a different hypothesis
+and conclusion.
+
+\subsection{Other proof obligations}
 \begin{itemize}
-\item \textbf{Examples.} Explicit models confirm scaling: flat $\Gamma$ yields minimal $\kappa$, curvature and fragmentation increase $\kappa$.
-\item \textbf{Pathologies.} Vanishing reach or fractal $\Gamma$ produce divergence or undefined complexity, marking the boundary of universality.
-\item \textbf{Comparisons.} $\kappa$ subsumes elements of Willmore energy and detects fragmentation like Euler characteristic, while staying spectral.
-\item \textbf{Robustness.} $\kappa$ is stable under $C^2$ perturbations and invariant under scaling, ensuring analytic estimates are well–posed.
+\item The correct Schatten inequality is $\|E\|_2\le\|E\|_1$.
+A rank $q$ projection has norms $\sqrt q$ and $q$.
+To bound the trace one may instead prove an integrable diagonal
+bound for a continuous trace-class kernel, or a factorization
+$E=UV$ with $\|E\|_1\le\|U\|_2\|V\|_2$. Atlas size alone supplies neither.
+\item On a fixed smooth compact geometry the min--max principle gives
+$Z_\Gamma\le Z_{\varnothing}$ by form inclusion. For walls carried
+by diffeomorphisms converging to the identity in $C^1$ and preserving
+the exterior boundary, pullback compares both energy and mass by
+factors $1+o(1)$ uniformly in the test function. Min--max and
+domination by $\exp(-\tau\lambda_j/2)$ then give fixed-time trace
+continuity. This does not give a uniform Lipschitz bound on the
+subtracted small-time remainder.
+\item Mixing does not remove local heat coefficients by a Tauberian
+argument. Any exponential estimate after subtracting two terms would
+require every subsequent power coefficient to vanish. No such implication,
+grazing estimate or mixing rate is supplied by (K6$'$) or (K7$'_m$).
+\item An inequality $C_*\le C(1+\kappa)$ for an optimal error constant
+only yields $\kappa\ge C_*/C-1$. A measured upper bound on $C_*$
+cannot reverse this inequality. The reconstruction in
+Proposition~\ref{prop:ch4-return} uses a calibrated product structure.
 \end{itemize}
 
-\bigskip
+\subsection{How to read the surrounding chapters}
+The following corrections refer to the manuscript at revision
+\texttt{0953bb9a4c3c}. They specify which earlier assertions can
+be used in this chapter.
+\begin{enumerate}
+\item Use the cost in the foundational conventions. The glossary's
+integral of $\sqrt{1+|\II|^2}$ is a different expression. In the
+preliminaries, the full normal collar is an additional hypothesis
+relative to metric reach in (SA.4).
+\item Throughout Chapters 0--3 read the factor $-1/4$ per Dirichlet
+face. For area measured once on an interior wall use
+\eqref{eq:ch4-heat}. In the normal integral of Chapter 3 subtract
+the free kernel first. Its strip calculation counts two exterior
+faces of one strip. Each interior cut borders two such sides.
+\item The uniform reach assumption in Chapter 3 is independent of
+the cost. Its Hilbert--Schmidt argument does not supply the trace
+norm bound. The unsmoothed remainder asserted there fails on the
+equatorial cut. The symbol estimates for rectifiable sets in
+Chapter 5 require separate hypotheses and proofs.
+\end{enumerate}
 
-% ======================================================================
-% End PART 5/6 of Chapter 4 (harmonized with Chapter 0)
-% ======================================================================
-% ======================================================================
-% CHAPTER 4 — COMPLEXITY (PART 6/6, harmonized with Chapter 0)
-% Final remarks, bibliographic anchors, epilogue
-% ======================================================================
-
-\section{Final Remarks on Complexity}
-\label{sec:final-remarks}
-
-\paragraph{Structural role of $\kappa(\Gamma)$.}
-The invariant $\kappa(\Gamma)$ provides a unified, dimensionless measure of geometric burden:
-\begin{itemize}
-  \item It combines \emph{topological fragmentation} ($N_{\mathrm{conn}}$), \emph{size} ($\vol_{d-1}/R^{d-1}$), and \emph{extrinsic curvature} ($\int|H|^2$).
-  \item It governs constants in all analytic and spectral estimates, serving as the ``complexity index’’ of lithomathematics.
-\end{itemize}
-
-\paragraph{Relation to spectral remainders.}
-In heat trace expansions (Definition~\ref{def:heat-expansion}), the universal interior surface density is curvature–free, but remainder terms depend polynomially on $\kappa(\Gamma)$.
-Thus $\kappa$ quantifies the gap between universality and degeneracy.
-
-\paragraph{Universality zone.}
-The positive reach assumption (SA.4) ensures tubular coordinates exist; finiteness of $\kappa$ ensures quantitative uniformity.  
-Together they define the \emph{safety zone of universality} for all results of Chapters~2–4.
-
-% ----------------------------------------------------------------------
-\section{Bibliographic Anchors for Chapter 4}
-\label{sec:biblio-ch4}
-
-\begin{itemize}
-  \item Federer (1959): definition of reach, tubular neighborhoods.
-  \item Grisvard (1985): elliptic operators on nonsmooth domains, trace theory.
-  \item Gilkey (1995); Safarov–Vassiliev (1997): heat kernel asymptotics, universality of surface coefficients.
-  \item Willmore (1965): curvature energy, $W(\Gamma)=\int |H|^2$.
-  \item Gromov (1985): metric invariants and global widths.
-\end{itemize}
-
-These references justify the standing assumptions and the canonical form of $\kappa(\Gamma)$.
-
-% ----------------------------------------------------------------------
-\section{Full Audit of Chapter 4}
-\label{sec:audit-ch4}
-
-\subsection*{Audit A: Dimensional scaling}
-Every term in $\kappa(\Gamma)$ is dimensionless and invariant under $g\mapsto \lambda^2 g$.
-
-\subsection*{Audit B: Robustness}
-Continuity under $C^2$ perturbations and lower semicontinuity under weak limits ensure stability.
-
-\subsection*{Audit C: Counterexamples}
-Degeneracy arises precisely at reach $=0$ or nonsmooth (fractal) $\Gamma$, marking the excluded regime.
-
-\subsection*{Audit D: Comparisons}
-$\kappa$ bridges between Euler characteristic, Willmore energy, and other invariants, while staying adapted to spectral asymptotics.
-
-\subsection*{Audit E: Integration into lithomathematics}
-\begin{itemize}
-  \item In Chapter~3, $\kappa$ controls the size of spectral remainders.
-  \item In Chapter~5, $\kappa$ appears in inverse problems and detectability theorems.
-  \item In Chapter~6, $\kappa$ quantifies mixing rates in dynamical models (Hypothesis~\ref{hyp:mixing}).
-\end{itemize}
-
-\subsection*{Audit F: Purity}
-All results remain purely structural: no applied engineering or numerical recipes are imported.
-
-% ----------------------------------------------------------------------
-\section{Epilogue of Chapter 4}
-\label{sec:epilogue-ch4}
-
-\begin{itemize}
-  \item The invariant $\kappa(\Gamma)$ crystallizes the quantitative geometry of internal walls.
-  \item It is the \emph{control knob} linking geometry, analysis, and dynamics.
-  \item It secures analytic uniformity and spectral stability across the whole theory.
-\end{itemize}
-
-\begin{flushright}
-\emph{End of Chapter 4: Complexity.}
-\end{flushright}
-
-% ======================================================================
-% END OF PART 6/6 — Chapter 4 complete, harmonized with Chapter 0
-% ======================================================================
+\section{Sources and scope}\label{sec:biblio-ch4}
+The normal thickness formula has a classical antecedent in
+O.~C.~Durumeric, \emph{Thickness Formula and $C^1$-Compactness for
+$C^{1,1}$ Riemannian Submanifolds}, arXiv:math/0204050.
+For the smooth local heat coefficients see D.~V.~Vassilevich,
+\emph{Heat kernel expansion: user's manual}, arXiv:hep-th/0306138.
+For theta sums and exponentially small geometric terms compare
+G.~M{\aa}rdby and J.~Rowlett, \emph{Spectral invariants of integrable
+polygons}, arXiv:2409.14391. For the distinction between means and
+counts see R.~L.~Frank and S.~Larson, \emph{Riesz means asymptotics
+for Dirichlet and Neumann Laplacians on Lipschitz domains},
+arXiv:2407.11808. The moving-gap estimates above are derived directly
+for the stated torus model. No general spectral stability, edge theorem
+or priority claim is implicit.

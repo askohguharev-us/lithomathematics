@@ -43,7 +43,7 @@ The novelty is a \emph{parameter–free interior universal law} produced by a no
 
 \paragraph{Notation and linkage to Chapter~0.}
 We use $\vol_{k}(\cdot)$ for $k$–dimensional Riemannian measure, $R=\mathrm{diam}_g(M)$, $\vec H_\Gamma$ for the mean curvature vector of $\Gamma$, and $S^*(X)$ for the unit cosphere bundle.
-Standing assumptions (reach, transversality, piecewise $C^2$) and notational conventions are fixed in Chapter~0 (\S\ref{sec:definitions}).
+Standing assumptions (reach, transversality, piecewise $C^2$) and notational conventions are fixed in Chapter~0 (p.~\pageref{sec:definitions}).
 
 \paragraph{Central Problem.}
 Establish a universal, curvature–independent \emph{interior} contribution $a_\Gamma$ to the heat trace (and to Weyl’s counting law), prove its stability, identify the first geometry–dependent layer beyond universality, and link global remainders to reflecting dynamics under a mixing hypothesis.
@@ -123,6 +123,7 @@ Internal reflecting walls, however, were not treated as \emph{primary spectral o
 \paragraph{Three paradigms in contrast (with physical readings).}
 \begin{center}
 \renewcommand{\arraystretch}{1.15}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{|l|l|l|l|l|l|}
 \hline
 \textbf{Paradigm} & \textbf{Condition} & \textbf{Order} & \textbf{Coefficient} & \textbf{Universality} & \textbf{Physical reading} \\
@@ -135,7 +136,7 @@ Transmission & $[u]=0,\ [\partial_\nu u]=\kappa u$ & $\tau^{-(d-1)/2}$ & depends
 \hline
 Lithomathematics & $u|_{\Gamma}=0$ (internal) & $\tau^{-(d-1)/2}$ & $-\tfrac14(4\pi)^{-(d-1)/2}\vol(\Gamma)$ & yes & interior hard–wall deficit \\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{center}
 
 \noindent The distinctive phenomenon is the \emph{interior universal law}
@@ -176,12 +177,12 @@ Lithomathematics rests on five interlocking pillars (as formalized in Chapter~0)
 \begin{figure}[t]
 \centering
 \fbox{\parbox{0.92\textwidth}{
-\textbf{Figure 1.1 (Logical cascade).}
+
 SA (reach, $C^2$) $\Rightarrow$ FA (Friedrichs $L_\Gamma$, trace framework) $\Rightarrow$ GEO ($\kappa(\Gamma)$, scale–free control) $\Rightarrow$ UNI (interior universal law).
 Optional DYN ($H_{\mix}^{\heartsuit}$) $\Rightarrow$ Tauberian transfer $\Rightarrow$ improved global remainders.
 % (A TikZ block-flow version is provided in the source repository for camera-ready figures.)
 }}
-\label{fig:cascade}
+\caption{Logical cascade.}\label{fig:cascade}
 \end{figure}
 
 % ------------------------------------------------------------
@@ -233,7 +234,7 @@ It is tempting to expect that strong curvature of $\Gamma$ should alter the \emp
   \node[red!80!black] at (2.3,0.35) {$\Gamma$};
   \node at (0,3.7) {$M = U_1 \sqcup \Gamma \sqcup U_2$};
 \end{tikzpicture}
-\caption{\textbf{Figure 1.2 (Interior decomposition).} Orthogonal splitting $L^2(M)=L^2(U_1)\oplus L^2(U_2)$ induced by an internal Dirichlet wall $\Gamma$; lithomathematics treats $\Gamma$ as a \emph{primary spectral object}.}
+\caption{\textbf{Interior decomposition.} Orthogonal splitting $L^2(M)=L^2(U_1)\oplus L^2(U_2)$ induced by an internal Dirichlet wall $\Gamma$; lithomathematics treats $\Gamma$ as a \emph{primary spectral object}.}
 \label{fig:decomp}
 \end{figure}
 
@@ -318,6 +319,7 @@ Under $C^2$ perturbations preserving reach/transversality, $a_\Gamma$ is unchang
 
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{|l|l|c|c|l|l|}
 \hline
 \textbf{Source} & \textbf{Location} & \textbf{Order} & \textbf{Sign} & \textbf{Dependence} & \textbf{Methods} \\
@@ -332,7 +334,7 @@ Curvature corr. & $\partial M,\Gamma$ & $\tau^{-(d-2)/2}$ & mixed & Seeley–DeW
 \hline
 Transmission & interface & $\tau^{-(d-1)/2}$ & model–dep. & impedance params & interface elliptic systems \\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{center}
 
 \noindent\textit{Physical mechanisms (auxiliary view).}
@@ -354,13 +356,13 @@ Interior Dirichlet & internal fragmentation / mode-count deficit \\
 \begin{figure}[t]
 \centering
 \fbox{\parbox{0.92\textwidth}{
-\textbf{Figure 1.3 (Heat–trace scales).}
+
 Log–log sketch of $\Tr(e^{-\tau L_\Gamma})$:
 bulk $a_0\tau^{-d/2}$; boundary $\partial M$ and interior wall $\Gamma$ both at slope $-(d-1)/2$ (Dir negative, Neu positive);
 curvature at slope $-(d-2)/2$.
 The interior hard wall contributes a \emph{universal} line independent of curvature (quantitative constants in Chapter~3).
 }}
-\label{fig:heatloglog}
+\caption{Heat-trace scales.}\label{fig:heatloglog}
 \end{figure}
 
 \medskip
@@ -379,7 +381,7 @@ In a Bourbakian structuralist sense, it introduces new mother–structures: (i) 
 \section{How to Read this Monograph}\label{sec:howto}
 
 \paragraph{Navigation.}
-\emph{Foundational Definitions and Conventions} (Chapter~0): (SA), $L_\Gamma$ (\textbf{Definition~\ref{def:litho-Laplacian}}), $\kappa(\Gamma)$ (\textbf{Definition~\ref{def:complexity}}), heat expansion (\textbf{Definition~\ref{def:heat-expansion}}, \textbf{Convention~\ref{conv:universality}}), $H_{\mix}^{\heartsuit}$ (\textbf{Hypothesis~\ref{hyp:mixing-hermetic}}).
+\emph{Foundational Definitions and Conventions} (Chapter~0).\par (SA), $L_\Gamma$ (\textbf{Definition~\ref{def:litho-Laplacian}}), $\kappa(\Gamma)$ (\textbf{Definition~\ref{def:complexity}}), heat expansion (\textbf{Definition~\ref{def:heat-expansion}}, \textbf{Convention~\ref{conv:universality}}), $H_{\mix}^{\heartsuit}$ (\textbf{Hypothesis~\ref{hyp:mixing-hermetic}}).
 Part~II (Ch.~2–3): parametrix and universal law (UNI).
 Part~III (Ch.~4–5): geometric complexity and curvature corrections (GEO).
 Part~IV (Ch.~6–7): dynamical hypotheses and remainder estimates (DYN).
@@ -413,7 +415,7 @@ Geometer & Ch.~0 $\to$ Ch.~4–5 $\to$ §\ref{sec:open-questions} \\
 \draw[->, thick, dashed] (ch0) to[bend right=18] (ch45);
 \draw[->, thick, dashed] (ch0) to[bend left=18] (ch67);
 \end{tikzpicture}
-\caption{\textbf{Figure 1.4 (Logical architecture).} Solid arrows: primary dependence; dashed: secondary/contextual. The SA$\to$FA$\to$GEO$\to$UNI$\to$(DYN) pipeline is the backbone.}
+\caption{\textbf{Logical architecture.} Solid arrows: primary dependence; dashed: secondary/contextual. The SA$\to$FA$\to$GEO$\to$UNI$\to$(DYN) pipeline is the backbone.}
 \label{fig:monograph-structure}
 \end{figure}
 
@@ -439,6 +441,7 @@ All instantiate $u|_\Gamma=0$ in the interior.
 \subsection{Why classical approaches fall short.}\label{subsec:why-fall-short}
 \begin{center}
 \renewcommand{\arraystretch}{1.1}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{|l|l|l|l|}
 \hline
 \textbf{Framework} & \textbf{Object} & \textbf{Spectral law} & \textbf{Limitation} \\
@@ -453,12 +456,12 @@ Scattering theory & open systems & asymptotics at infinity & leakage, not confin
 \hline
 Lithomathematics & $u|_\Gamma=0$ (internal) & $a_\Gamma\propto \vol(\Gamma)$ & universal, parameter–free \\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{center}
 
 \subsection{Methodological necessity.}\label{subsec:method-necessity}
 \begin{itemize}
-  \item \textbf{Universality:} the existence of $a_\Gamma$ demands explanation beyond case studies (\textbf{Convention~\ref{conv:universality}}).
+  \item \textbf{Universality:} the term $a_\Gamma$ needs a general explanation (\textbf{Convention~\ref{conv:universality}}).
   \item \textbf{Simplicity:} Dirichlet slicing removes transmission diffraction and parameter dependence (cf.\ \textbf{Remark~\ref{rem:components}}).
   \item \textbf{Modularity:} SA–FA–GEO–UNI–DYN adapts to Schr\"odinger operators, multiple walls, higher–order elliptic operators.
   \item \textbf{Beyond homogenization:} unlike homogenization (averaging microstructure), lithomathematics fixes a \emph{hard wall} and extracts a \emph{local universal} contribution valid across scales.
@@ -471,7 +474,7 @@ Thermal transport (area–law capacity deficit), quantum chaos/nanostructures (h
 Nanoscale confinement, metamaterial layering, quantum architectures rely on hard walls.
 Lithomathematics supplies a parameter–free leading law and a controlled hierarchy beyond.
 
-\subsection{Numerical verification of $a_\Gamma$ (practical note).}\label{subsec:numerics}
+\subsection{Numerical verification of \texorpdfstring{$a_\Gamma$}{a Gamma} (practical note).}\label{subsec:numerics}
 Compute $\Tr(e^{-\tau L_\Gamma})$ for $\tau_k\downarrow 0$ (finite–element/finite–difference with exact Dirichlet on $\Gamma$), fit
 \[
 \tau^{(d-1)/2}\!\left(\Tr(e^{-\tau L_\Gamma})-a_0\tau^{-d/2}\right)=A+B\tau^{1/2}+\cdots.
@@ -483,11 +486,11 @@ Then $A \approx a_{1/2}(\partial M)+a_\Gamma(\Gamma)$; toggling the wall isolate
 \begin{itemize}
   \item \textbf{Theorem (Universal interior law; Ch.~3).}
   For $C^2$ internal Dirichlet walls with positive reach,
-  \[
-  \Tr(e^{-\tau L_\Gamma}) \;=\; a_0\tau^{-d/2} \;+\; \big(a_{1/2}(\partial M)+a_\Gamma(\Gamma)\big)\tau^{-(d-1)/2} \;+\; O(\tau^{-(d-2)/2}),
+\begin{multline*}
+  \Tr(e^{-\tau L_\Gamma}) \;=\; a_0\tau^{-d/2} \;+\; \big(a_{1/2}(\partial M)+a_\Gamma(\Gamma)\big)\tau^{-(d-1)/2} \;+\; O(\tau^{-(d-2)/2}),\\
   \quad
   a_\Gamma(\Gamma) \;=\; -\tfrac14(4\pi)^{-(d-1)/2}\,\vol_{d-1}(\Gamma).
-  \]
+\end{multline*}
   \item \textbf{Theorem (Stability; Ch.~3).}
   $a_\Gamma$ is stable under $C^2$ perturbations preserving reach/transversality (\textbf{Remark~\ref{rem:robust-coeff}}).
   \item \textbf{Theorem (Geometric next order; Ch.~4–5).}
@@ -576,7 +579,7 @@ Federer (1959): reach geometry, tubular neighborhoods, curvature bounds — the 
   \item[$\kappa(\Gamma)$] Dimensionless geometric complexity invariant (fragmentation, area, bending) controlling constants beyond universality; cf.\ \S\ref{def:complexity}.
   \item[$H_{\mix}^{\heartsuit}$] Exponential mixing hypothesis for the reflecting flow, used Tauberi\-anly to sharpen remainders; cf.\ \S\ref{hyp:mixing} and \S\ref{hyp:mixing-hermetic}.
   \item[No cross-talk] Absence of singularity transmission across $\Gamma$ (pure specular reflection of wavefronts); see the microlocal discussion in the Introduction and Green identities in \S\ref{rem:green}.
-  \item[SA] \emph{Standing Assumptions}: piecewise $C^2$, positive reach, transversality (cf.\ \S\ref{sec:definitions}).
+  \item[SA] \emph{Standing Assumptions}: piecewise $C^2$, positive reach, transversality (cf.\ p.~\pageref{sec:definitions}).
   \item[FA] \emph{Functional–Analytic layer}: $L_\Gamma$ via the Friedrichs form, trace continuity, spectral splitting (cf.\ \S\ref{def:litho-Laplacian}, \S\ref{rem:trace-continuity}, \S\ref{rem:components}).
   \item[GEO] \emph{Geometric layer}: invariants at $\tau^{-(d-2)/2}$, complexity control by $\kappa(\Gamma)$ (cf.\ \S\ref{def:complexity}, \S\ref{rem:seeley-dewitt}).
   \item[UNI] \emph{Universal layer}: curvature-free interior surface law $a_\Gamma$ (cf.\ \S\ref{def:heat-expansion}, \S\ref{conv:universality}).
@@ -648,7 +651,7 @@ If $\Gamma$ has Hausdorff dimension $>d-1$, the $(d\!-\!1)$–area law no longer
 
 \noindent\textbf{Chapter 0 (Foundations).}
 Standing assumptions (SA), litho–Laplacian $L_\Gamma$ (FA), geometric complexity $\kappa(\Gamma)$ (GEO), heat expansion and universality convention (UNI), dynamical hypothesis $H_{\mix}^{\heartsuit}$ (DYN).
-Key references: \S\ref{sec:definitions}, \S\ref{def:litho-Laplacian}, \S\ref{def:complexity}, \S\ref{def:heat-expansion}, \S\ref{hyp:mixing}–\S\ref{hyp:mixing-hermetic}.
+Key references: p.~\pageref{sec:definitions}, \S\ref{def:litho-Laplacian}, \S\ref{def:complexity}, \S\ref{def:heat-expansion}, \S\ref{hyp:mixing}–\S\ref{hyp:mixing-hermetic}.
 
 \noindent\textbf{Chapter 2 (Parametrix).}
 Interior Dirichlet construction in Fermi charts with reach control; proof of the local interior density at the kernel level; management of error terms away from $\partial\Gamma$ (links: \S\ref{rem:relative-reach}–\S\ref{rem:reach-ref}).

@@ -92,7 +92,7 @@ a_\Gamma \;=\; \int_{\Gamma} \Big(-\tfrac14(4\pi)^{-(d-1)/2}\Big)\, d\vol_{d-1}(
 
 % ================================================================
 \section{Motivation and Historical Context}
-\label{sec:motivation}
+\label{sec:ch3-motivation}
 
 \paragraph{Classical backdrop.}
 The study of heat trace asymptotics goes back to:
@@ -202,7 +202,7 @@ except that it does not disconnect the ambient manifold globally unless one deco
 % ================================================================
 
 \section{Proof Strategies: Local-to-Global with Explicit Densities}
-\label{sec:proof-strategy}
+\label{sec:ch3-proof-strategy}
 
 The universal law follows from a synthesis of three pillars:
 
@@ -218,7 +218,7 @@ The constant $-1/4$ is entirely encoded in Pillar~1; Pillars~2–3 show that all
 \noindent\textbf{Odd/even symmetry (key mechanism).} In Fermi coordinates $(y,s)$ across $\Gamma=\{s=0\}$, the Dirichlet condition enforces an \emph{odd} behaviour in the normal variable $s$. Consequently, the \emph{first} correction to the bulk Gaussian arises from the image term $e^{-s^2/\tau}$, whose normal integration produces a $\sqrt{\tau}$ weight. This is the analytic origin of the half-integer exponent $\tau^{-(d-1)/2}$ and of the universal constant $-1/4$.
 
 % ================================================================
-\section{Local Model I: The Dirichlet Half-Space in $\R^d$}
+\section{Local Model I: The Dirichlet Half-Space in \texorpdfstring{$\R^d$}{R to the power d}}
 \label{sec:model-halfspace}
 
 \subsection{Setup and image method}
@@ -267,7 +267,7 @@ Poisson summation yields, as $\tau\downarrow 0$,
 \]
 so each wall contributes $-\tfrac14(4\pi)^{-(d-1)/2}$ to the $\tau^{-(d-1)/2}$ coefficient. \emph{Additivity} follows.
 
-\subsection{Curved tube over $\Gamma$}
+\subsection{Curved tube over \texorpdfstring{$\Gamma$}{Gamma}}
 Let $\mathcal T=\{(y,s): y\in \Gamma,\ |s|<\varepsilon\}$ with Dirichlet at $s=0$ (the wall) and no boundary at $s=\varepsilon$ (formal local model).
 Curvature affects only the Jacobian $J(y,s)=1-sH_\Gamma+O(s^2)$ and the tangential metric $g_{ij}(s,y)=g^\Gamma_{ij}(y)+O(s)$.
 After scaling $s=\sqrt{\tau}\,\sigma$, all curvature terms appear at order $\tau^{1/2}$ relative to the leading surface density, hence contribute at most to $\tau^{-(d-2)/2}$ in the trace. Therefore~\eqref{eq:flat-density} persists.
@@ -434,14 +434,14 @@ At order $\tau^{-(d-2)/2}$, geometric corrections from curvature appear. They ar
 
 \begin{proposition}[Curvature structure of the next term]\label{prop:curvature}
 There exist constants $\alpha_1,\alpha_2,\alpha_3$ (depending only on $d$) such that
-\[
+\begin{multline*}
 \Tr(e^{-\tau L_\Gamma}) =
 a_0\,\tau^{-d/2}
-+(a_{1/2}+a_\Gamma)\,\tau^{-(d-1)/2}
++(a_{1/2}+a_\Gamma)\,\tau^{-(d-1)/2}\\
 +\tau^{-(d-2)/2}\int_\Gamma
 \big(\alpha_1|A_\Gamma|^2+\alpha_2\,\mathrm{Ric}_g(\nu,\nu)+\alpha_3 K_\Gamma\big)\,d\vol_{d-1}
 +O(\tau^{-(d-3)/2}).
-\]
+\end{multline*}
 \end{proposition}
 
 \begin{proof}[Idea of proof]
@@ -477,7 +477,7 @@ This is a symplectic involution preserving the Liouville form.
 \subsection{Grazing exclusion}
 The grazing set $\Gra=\{(x,\xi):\xi\cdot\nu=0\}$ has measure zero but produces diffractive effects. We impose an angular cutoff $|\xi\cdot\nu|\ge\theta|\xi|$. All estimates are uniform in $\theta$; constants may blow up like $\theta^{-1}$, but $\theta$ is fixed once and for all.
 
-\begin{proposition}[No transmission under Dirichlet]\label{prop:no-transmission}
+\begin{proposition}[No transmission under Dirichlet]\label{prop:ch3-no-transmission}
 The microlocal parametrix contains only reflected branches; transmitted branches vanish due to the odd extension enforced by the Dirichlet condition.
 \end{proposition}
 
@@ -523,7 +523,7 @@ Rigorous for dispersing billiards; conjectured more generally. We state it as an
 \section{Stability of the Universal Law}
 \label{sec:stability}
 
-\subsection{Perturbations of $\Gamma$}
+\subsection{Perturbations of \texorpdfstring{$\Gamma$}{Gamma}}
 \begin{proposition}[Stability under $C^2$ perturbations]
 If $\Gamma_\epsilon$ is a $C^2$ normal graph over $\Gamma$ with $\|\Gamma_\epsilon-\Gamma\|_{C^2}\to 0$, then
 \[
@@ -554,7 +554,9 @@ Dirichlet: $a_\Gamma$ universal. Robin: curvature and parameter $\kappa$ enter, 
 \label{sec:examples}
 
 \subsection{Flat slab}
-$M=\R^{d-1}\times(0,h)$, $\Gamma=\{x_d=h/2\}$. Eigenfunction expansion confirms $a_\Gamma=-\tfrac14(4\pi)^{-(d-1)/2}\vol_{d-1}(\Gamma)$.
+$M=\R^{d-1}\times(0,h)$, $\Gamma=\{x_d=h/2\}$. Eigenfunction expansion confirms
+\[a_\Gamma=-\tfrac14(4\pi)^{-(d-1)/2}\vol_{d-1}(\Gamma).
+\]
 
 \subsection{Sphere with equatorial wall}
 $M=S^d$, $\Gamma=S^{d-1}$ equator. Spectrum splits into even/odd harmonics across the equator. Heat trace difference reproduces the universal law.
@@ -596,11 +598,11 @@ Then
 \qquad \tau\downarrow 0,
 \]
 with
-\[
+\begin{multline*}
 a_0=(4\pi)^{-d/2}\,\vol_d(M),\quad
-a_{1/2}=-\tfrac14(4\pi)^{-(d-1)/2}\,\vol_{d-1}(\partial M),\quad
+a_{1/2}=-\tfrac14(4\pi)^{-(d-1)/2}\,\vol_{d-1}(\partial M),\quad\\
 a_\Gamma=-\tfrac14(4\pi)^{-(d-1)/2}\,\vol_{d-1}(\Gamma).
-\]
+\end{multline*}
 \end{theorem}
 
 \subsection{Outline of proof}
