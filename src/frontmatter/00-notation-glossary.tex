@@ -1,75 +1,95 @@
-%==============================================================================
-% Notation and Glossary
-%==============================================================================
-
+% Notation for the five chapters in this edition.
 \chapter*{Notation and Glossary}
 \addcontentsline{toc}{chapter}{Notation and Glossary}
 \label{chap:notation}
 
-This section collects the principal symbols, parameters, and conventions
-used throughout the monograph. Cross-references to later sections are
-provided where formal definitions appear.
+The geometric conventions below follow Chapter~\ref{chap:complexity}.
+Regularity and quantitative bounds are stated separately for each
+result. The same letter can denote different quantities in the geometric
+and dynamical parts of the manuscript.
 
-\section*{Geometric Objects}
-
-\begin{longtable}{p{0.18\textwidth} p{0.75\textwidth}}
-$\Omega$ & Compact $d$-dimensional Riemannian manifold with boundary. \\
-
-$\partial\Omega$ & Boundary of $\Omega$, assumed piecewise $C^\infty$. \\
-
-$\Gamma$ & Internal fracture set, a compact rectifiable subset of $\Omega$ of class $C^2$, unless specified otherwise. \\
-
-$g$ & Riemannian metric on $\Omega$. \\
-
-$T^*\Omega$ & Cotangent bundle of $\Omega$; $S^*\Omega$ denotes the unit cotangent bundle. \\
-\end{longtable}
+\section*{Geometric objects}
+\begin{description}[style=multiline,leftmargin=6em,labelwidth=5em,
+                     font=\normalfont,itemsep=6pt]
+\item[$M,\Omega$] The ambient Riemannian manifold.
+Chapter~\ref{chap:complexity} uses $M$ and the metric $g$.
+\item[$\partial M$] The exterior boundary, possibly empty.
+\item[$\Gamma$] The internal wall. The full collar results in
+Chapter~\ref{chap:complexity} concern compact embedded interior
+hypersurfaces without boundary. Edge geometries require separate
+estimates.
+\item[$T^*M,S^*M$] Cotangent and unit cotangent bundles.
+\item[$d,n,R$] Ambient dimension, wall dimension $n=d-1$, and
+diameter $R=\operatorname{diam}_g M$.
+\item[$|\Gamma|$] Wall area counted once. The Dirichlet problem on
+the cut space has two faces per interior wall, as in
+\eqref{eq:ch4-heat}.
+\item[$S,\II,H$] Shape operator $S=-\nabla\nu$, second fundamental
+form $\II(X,Y)=g(SX,Y)$ and trace $H=\operatorname{tr}S$ for a local
+unit normal $\nu$.
+\end{description}
 
 \section*{Operators}
+\begin{description}[style=multiline,leftmargin=6em,labelwidth=5em,
+                     font=\normalfont,itemsep=6pt]
+\item[$L_\Gamma$] Nonnegative Dirichlet realization of $-\Delta_g$
+on the cut space, with the exterior Dirichlet condition when present.
+\item[$\Tr$] Operator trace, used on trace-class operators. For a
+positive trace-class operator it is the sum of the eigenvalues
+with multiplicities.
+\item[$E_\lambda$] Spectral projector at the specified cutoff.
+The spectral variable can refer to energy or its square root.
+\item[$K(t,x,y)$] Kernel of $e^{-tL_\Gamma}$ for $t>0$.
+\end{description}
 
-\begin{longtable}{p{0.18\textwidth} p{0.75\textwidth}}
-$-\Delta$ & Laplace–Beltrami operator on $(\Omega \setminus \Gamma, g)$ with Dirichlet boundary conditions on $\partial\Omega \cup \Gamma$. \\
-
-$\operatorname{Tr}$ & Trace functional. For the operators considered here, $\operatorname{Tr}(g(\sqrt{-\Delta}))$ is defined via the Schwartz kernel of the associated heat or wave semigroup. \\
-
-$E_\lambda$ & Spectral projector associated with $-\Delta$. \\
-
-$K(t,x,y)$ & Kernel of the heat semigroup $e^{t\Delta}$. \\
-\end{longtable}
-
-\section*{Parameters and Invariants}
-
-\begin{longtable}{p{0.18\textwidth} p{0.75\textwidth}}
-$T$ & Spectral scaling parameter. Asymptotic results are considered in the limit $T \to \infty$. The support of test functions $g$ is contained in $[-T,T]$. \\
-
-$\kappa(\Gamma)$ & Geometric complexity parameter:
+\clearpage
+\section*{Geometric parameters}
+For a nonempty wall the dimensionless cost of
+Definition~\ref{def:canonical-kappa} is
 \[
-\kappa(\Gamma) \;=\;
-    \mathcal{H}^{d-1}(\Gamma) +
-    \int_\Gamma (1+|II(x)|^2)^{1/2}\, d\mathcal{H}^{d-1}(x) +
-    N_{\mathrm{comp}}(\Gamma).
+ \kappa(\Gamma)=N_{\mathrm{conn}}(\Gamma)
+    +\frac{|\Gamma|}{R^n}
+    +R^{2-n}\int_\Gamma H^2\,dA .
 \]
-Here $\mathcal{H}^{d-1}$ is the Hausdorff measure, $II(x)$ the second fundamental form, and $N_{\mathrm{comp}}(\Gamma)$ the number of connected components. The integral term measures the total curvature (bending energy) of the fracture set. \\
+Here $N_{\mathrm{conn}}$ counts connected components.
+The empty wall has cost one. The integral of
+$\sqrt{1+|\II|^2}$ used in the earlier glossary and the summary
+belongs to a different functional.
 
-$\beta$ & Exponential mixing rate for the geodesic flow on the unit cotangent bundle $S^*(\Omega \setminus \Gamma, g)$. \\
+\begin{description}[style=multiline,leftmargin=6em,labelwidth=5em,
+                     font=\normalfont,itemsep=6pt]
+\item[$b$] Radius of the regular two-sided normal collar.
+Theorem~\ref{thm:ch4-thickness} gives
+$b=\min\{D,f,\ell/2\}$ in terms of boundary clearance, focal
+length and double normals. Metric reach alone can miss a normal
+loop returning to the same footpoint.
+\item[$\beta,B$] In Chapter~\ref{chap:complexity}, $\beta=b/R$
+and $B=R/b$. A bound on $\kappa$ alone does not bound $B$.
+\item[$m$] Order of tangential differentiation in
+Theorem~\ref{thm:ch4-fermi}. Bounds at this order require the
+corresponding regularity data.
+\end{description}
 
-$\theta$ & Best known bound toward the Ramanujan–Petersson conjecture for cusp forms; defined precisely in Section~5.4. For practical purposes, $\theta = 0$ is always admissible. \\
+\section*{Spectral and dynamical parameters}
+\begin{description}[style=multiline,leftmargin=6em,labelwidth=5em,
+                     font=\normalfont,itemsep=6pt]
+\item[$T$] Spectral scaling parameter in the trace formulas.
+In the parallel model $T(\tau)$ denotes the longitudinal circle
+heat trace.
+\item[$\beta$] In the dynamical hypotheses, an exponential mixing
+rate when such a rate is assumed.
+\item[$\theta$] An admissible exponent in the relevant
+Ramanujan--Petersson bound. Taking $\theta=0$ requires justification
+for the specified family.
+\item[$\delta$] The proposed power saving
+$\min\{1/2-\theta,\beta/4\}$ in the dynamical discussion.
+Its use requires an estimate linking those inputs to the
+spectral remainder.
+\item[$K_L$] Ratio of the ordered and disordered energy contributions
+in Section~\ref{sec:litho-ratio}, when the denominator is nonzero.
+\end{description}
 
-$\delta$ & Power-saving exponent:
-\[
-\delta = \min\left( \tfrac{1}{2} - \theta,\; \tfrac{\beta}{4} \right).
-\] \\
-
-$K_L$ & Litho-ratio, a spectral invariant measuring the relative contribution of the fracture set $\Gamma$ in trace expansions. Defined precisely in Section~6.2. \\
-\end{longtable}
-
-\section*{Conventions}
-
-\begin{itemize}
-    \item \textbf{Constants.} Symbols $C(\Omega,\Gamma)$ denote constructive constants depending at most polynomially on $\kappa(\Gamma)$. 
-    \item \textbf{Inequalities.} The notation $A \lesssim B$ means $A \leq C B$ for some constant $C$ depending only on $(\Omega,\Gamma)$.
-    \item \textbf{Proof structure.} Longer proofs are divided into steps: setup, key estimate, iteration, conclusion. Technical lemmas are proved separately, and their logical role is summarized in remarks following proofs.
-\end{itemize}
-
-%==============================================================================
-% End of Notation and Glossary
-%==============================================================================
+\paragraph{Uniformity.}
+The notation $A\lesssim B$ abbreviates $A\le CB$ with the dependencies
+specified in the relevant statement. Estimates for a fixed geometry
+do not imply a polynomial bound in $\kappa$ across a family.
